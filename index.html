@@ -1,0 +1,3871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2e22" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DR A.SH V10" />
+  <title>DR A.SH EVALUATION V10 | نظام التقييم الحقلي للمحاصيل</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-512.png" />
+  <style>
+    :root {
+      --emerald-950: #081e16;
+      --emerald-900: #0f2e22;
+      --emerald-800: #143d2d;
+      --emerald-700: #1a523c;
+      --emerald-600: #226b4e;
+      --emerald-100: #e8f3ee;
+      --emerald-50: #f3f8f6;
+      --gold-600: #b89128;
+      --gold-500: #d4af37;
+      --gold-400: #e2c258;
+      --gold-100: #fdf8e6;
+      --bg-page: #f2f5f3;
+      --card-bg: #ffffff;
+      --input-bg: #f6f8f7;
+      --border: #dfe7e3;
+      --text-main: #15261f;
+      --text-muted: #5a6d65;
+      --red-600: #dc2626;
+      --red-700: #b91c1c;
+      --red-50: #fef2f2;
+      --red-border: #fecaca;
+      --amber-600: #d97706;
+      --shadow-sm: 0 2px 8px rgba(15, 46, 34, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 46, 34, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-variant-numeric: lining-nums;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Droid Arabic Kufi', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    input, select, textarea, button, table {
+      font-family: inherit;
+      font-variant-numeric: lining-nums;
+    }
+
+    .app-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* ===== HEADER ===== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: linear-gradient(180deg, var(--emerald-900) 0%, var(--emerald-950) 100%);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(8, 30, 22, 0.25);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .header-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .brand-right {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      border: 2.2px solid var(--gold-500);
+      background: rgba(8, 30, 22, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-main-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .brand-main-title .gold {
+      color: var(--gold-500);
+    }
+
+    .brand-sub-title {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.78);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(134, 239, 172, 0.28);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .offline-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .quick-crop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 13px;
+      padding: 6px 11px;
+      color: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .quick-crop-btn:active {
+      transform: scale(0.96);
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    .quick-crop-btn .crop-svg-sm {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-crop-btn .chev {
+      color: var(--gold-400);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ===== TABS BAR ===== */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 10px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--emerald-950);
+    }
+
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 100%);
+      color: var(--emerald-950);
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.35);
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .main-content {
+      padding: 14px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #edf2ef;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ===== ACTIVE CROP CARD ===== */
+    .active-crop-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--emerald-50);
+      border: 1.5px solid #cde0d7;
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .active-crop-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .active-crop-icon-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid #d9e6df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .active-crop-names {
+      min-width: 0;
+    }
+
+    .active-crop-ar {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      line-height: 1.25;
+    }
+
+    .active-crop-en {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2f4f42;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .active-crop-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-change-crop {
+      background: var(--emerald-900);
+      color: var(--gold-400);
+      border: 1px solid var(--emerald-700);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ===== ACTION BUTTONS ===== */
+    .actions-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .actions-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.15s;
+      text-align: center;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-emerald {
+      background: var(--emerald-900);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 100%);
+      color: var(--emerald-950);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--emerald-900);
+      border: 1.5px solid #cbd9d2;
+    }
+
+    .btn-divider {
+      background: var(--gold-100);
+      color: #7c5e10;
+      border: 1.5px dashed var(--gold-500);
+    }
+
+    .btn-danger {
+      background: var(--red-600);
+      color: #fff;
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--red-600);
+      border: 1.5px solid var(--red-border);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    /* ===== FORM FIELDS ===== */
+    .field-group {
+      margin-bottom: 11px;
+    }
+
+    .field-group:last-child { margin-bottom: 0; }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #364e44;
+      margin-bottom: 5px;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1.5px solid #e1e8e4;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--emerald-700);
+      background: #fff;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .select-with-add {
+      display: flex;
+      gap: 7px;
+      align-items: stretch;
+    }
+
+    .select-with-add select { flex: 1; }
+
+    .btn-add-opt {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--emerald-950);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .age-banner {
+      background: var(--emerald-50);
+      border: 1px solid #d1e3da;
+      border-radius: 12px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .age-banner .age-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .age-banner .age-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      direction: ltr;
+    }
+
+    /* ===== V10 NAVIGATION BAR (Next Far Right, Prev Far Left) ===== */
+    .v10-nav-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald-50);
+      border: 1.5px solid #cde0d7;
+      border-radius: 14px;
+      padding: 8px;
+      margin-bottom: 12px;
+    }
+
+    .nav-btn-next {
+      background: var(--emerald-900);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .nav-btn-prev {
+      background: #fff;
+      color: var(--emerald-900);
+      border: 1.5px solid #b9cfc5;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .nav-btn-next:disabled, .nav-btn-prev:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-center {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .nav-counter {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--emerald-700);
+      text-align: center;
+      direction: ltr;
+    }
+
+    /* ===== V10 EMPTY HOUSE DIVIDER PAGE ===== */
+    .house-divider-page {
+      background: #ffffff;
+      border: 2.5px dashed var(--gold-500);
+      border-radius: 22px;
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-top: 6px;
+    }
+
+    .house-divider-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      background: var(--emerald-900);
+      color: var(--gold-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      border: 2.5px solid var(--gold-500);
+    }
+
+    .house-divider-badge {
+      display: inline-block;
+      background: var(--gold-100);
+      color: #84610c;
+      border: 1px solid #ebd183;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .house-divider-title-input {
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--emerald-900);
+      background: var(--emerald-50);
+      border: 1.5px solid #cde0d7;
+      border-radius: 13px;
+      padding: 10px 14px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .house-divider-note-input {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      background: var(--input-bg);
+      border: 1px solid #e1e8e4;
+      border-radius: 11px;
+      padding: 9px 12px;
+      margin: 0 auto 18px;
+      display: block;
+    }
+
+    .house-divider-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* ===== 1-5 RATING BUTTONS (5 RIGHT -> 1 LEFT) ===== */
+    .rating-trait-block {
+      padding: 10px 0;
+      border-bottom: 1px solid #eef3f0;
+    }
+
+    .rating-trait-block:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .rating-buttons-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .rate-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 3px;
+      border-radius: 11px;
+      border: 1.5px solid #e0e8e4;
+      background: #f8faf9;
+      color: #465b52;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      min-height: 54px;
+    }
+
+    .rate-btn .r-num {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .rate-btn .r-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 3px;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .rate-btn.active-5 {
+      background: #134e35;
+      border-color: #0d3a27;
+      color: #fff;
+      box-shadow: 0 3px 9px rgba(19, 78, 53, 0.3);
+    }
+
+    .rate-btn.active-4 {
+      background: #237451;
+      border-color: #1c5f42;
+      color: #fff;
+    }
+
+    .rate-btn.active-3 {
+      background: #ca9a1c;
+      border-color: #ab8012;
+      color: #fff;
+    }
+
+    .rate-btn.active-2 {
+      background: #d97706;
+      border-color: #b45309;
+      color: #fff;
+    }
+
+    .rate-btn.active-1 {
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: #fff;
+    }
+
+    /* ===== SCORE SUMMARY CARD ===== */
+    .score-summary-card {
+      background: linear-gradient(135deg, var(--emerald-900) 0%, #0b261c 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 46, 34, 0.25);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .score-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .score-badge-gold {
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--emerald-950);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+    }
+
+    .score-badge-gold .big {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-badge-gold .small {
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .score-decision-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-400);
+      margin-top: 3px;
+    }
+
+    /* ===== NOTES & PHOTOS ===== */
+    .note-item {
+      background: #f8faf9;
+      border: 1px solid #e3ebe7;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .note-tag {
+      display: inline-block;
+      background: var(--gold-100);
+      color: #84610c;
+      border: 1px solid #ecd68a;
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    .note-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .photo-thumb-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 1;
+      background: #eef2f0;
+    }
+
+    .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-del-btn {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* ===== PRODUCTION TAB (EXACT SCREENSHOT STYLE) ===== */
+    .kpi-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .kpi-card {
+      background: var(--emerald-50);
+      border: 1.5px solid #d1e3da;
+      border-radius: 14px;
+      padding: 13px;
+      text-align: center;
+    }
+
+    .kpi-card .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .kpi-card .kpi-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--emerald-900);
+      line-height: 1.2;
+    }
+
+    .kpi-card .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .harvest-row-card {
+      background: #f8faf9;
+      border: 1.5px solid #e3ebe7;
+      border-radius: 13px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .harvest-row-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--emerald-900);
+    }
+
+    .harvest-row-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .btn-x-red {
+      background: transparent;
+      border: none;
+      color: var(--red-600);
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .mortality-card {
+      background: #fff;
+      border: 1.5px solid #f5d0d0;
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mortality-title {
+      color: var(--red-700);
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 12px 0;
+    }
+
+    .mortality-log-row {
+      background: var(--red-50);
+      border: 1px solid var(--red-border);
+      border-radius: 11px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ===== TABLES ===== */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: #fff;
+    }
+
+    table.data-table th {
+      background: var(--emerald-900);
+      color: #fff;
+      font-weight: 800;
+      padding: 9px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 8px 7px;
+      border-bottom: 1px solid #edf2ef;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: #fafcfb;
+    }
+
+    /* ===== TRIAL LAYOUT (BOTTOM-TO-TOP, COLUMNS RIGHT-TO-LEFT) ===== */
+    .zone-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .zone-pill {
+      background: #fff;
+      border: 1.5px solid #cbd9d2;
+      color: var(--emerald-900);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .zone-pill.active {
+      background: var(--emerald-900);
+      color: var(--gold-400);
+      border-color: var(--emerald-900);
+    }
+
+    .layout-board {
+      background: #f5f9f7;
+      border: 1.5px solid #cfe0d7;
+      border-radius: 16px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    .layout-columns-rtl {
+      display: flex;
+      flex-direction: row; /* In RTL, row flows Right -> Left! */
+      gap: 10px;
+      align-items: flex-end;
+      min-width: max-content;
+      padding-bottom: 8px;
+    }
+
+    .layout-col {
+      width: 146px;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #d6e4dc;
+      border-radius: 13px;
+      padding: 8px;
+      box-shadow: 0 2px 6px rgba(15, 46, 34, 0.04);
+    }
+
+    .layout-col-header {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--emerald-900);
+      background: var(--emerald-50);
+      border-radius: 8px;
+      padding: 5px;
+      margin-bottom: 7px;
+    }
+
+    .layout-slots-bottom-up {
+      display: flex;
+      flex-direction: column-reverse; /* Slot 1 at bottom, climbing upward! */
+      gap: 6px;
+    }
+
+    .plot-chip {
+      border-radius: 10px;
+      padding: 9px 8px;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.12s;
+      border: none;
+      width: 100%;
+    }
+
+    .plot-chip:active { transform: scale(0.96); }
+
+    .plot-chip.score-high { background: linear-gradient(135deg, #12563a, #1d7450); }
+    .plot-chip.score-mid  { background: linear-gradient(135deg, #c68312, #de9b22); }
+    .plot-chip.score-low  { background: linear-gradient(135deg, #b91c1c, #dc2626); }
+    .plot-chip.score-none { background: linear-gradient(135deg, #4b5e56, #647a70); }
+
+    .plot-chip .p-pos {
+      font-size: 10px;
+      opacity: 0.88;
+      font-weight: 700;
+    }
+
+    .plot-chip .p-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin: 2px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .plot-chip .p-meta {
+      font-size: 10.5px;
+      opacity: 0.92;
+      font-weight: 700;
+    }
+
+    .entrance-banner {
+      margin-top: 10px;
+      background: var(--emerald-900);
+      color: var(--gold-400);
+      border: 2px solid var(--gold-500);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+    }
+
+    /* ===== MODAL (18 CROPS PICKER) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 26, 19, 0.65);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      background: var(--emerald-900);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 12px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .crop-picker-card {
+      background: #f8faf9;
+      border: 1.5px solid #dde7e2;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.14s;
+    }
+
+    .crop-picker-card.active {
+      background: var(--emerald-50);
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28);
+    }
+
+    .crop-picker-card .cp-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #e3ebe7;
+    }
+
+    .crop-picker-card .cp-ar {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      line-height: 1.2;
+    }
+
+    .crop-picker-card .cp-en {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .crop-picker-card .cp-cnt {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--gold-600);
+      margin-top: 2px;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--emerald-900);
+      color: #fff;
+      border: 1.5px solid var(--gold-500);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 300;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .b-rec { background: #dcfce7; color: #166534; }
+    .b-pro { background: #fef9c3; color: #854d0e; }
+    .b-rej { background: #fee2e2; color: #991b1b; }
+
+    /* ===== PRINT STYLES (FIELD DAY & REPORTS) ===== */
+    @media print {
+      body { background: #fff !important; font-size: 12px; }
+      .top-header, .tabs-bar, .no-print, .toast, .modal-backdrop { display: none !important; }
+      .app-shell { max-width: 100% !important; padding: 0 !important; }
+      .card { box-shadow: none !important; border: 1px solid #bbb !important; break-inside: avoid; margin-bottom: 10px; }
+      .print-header-only { display: block !important; text-align: center; border-bottom: 2px solid #0f2e22; padding-bottom: 8px; margin-bottom: 12px; }
+      table.data-table th { background: #0f2e22 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      textarea { border: 1px solid #999 !important; background: #fff !important; }
+    }
+
+    .print-header-only { display: none; }
+
+    @media (max-width: 480px) {
+      .actions-grid-3 { grid-template-columns: 1fr 1fr; }
+      .actions-grid-3 > :last-child { grid-column: span 2; }
+      .brand-main-title { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="print-header-only">
+      <h2 style="margin:0;color:#0f2e22;">DR A.SH EVALUATION V10 — نظام التقييم الحقلي للمحاصيل</h2>
+      <div id="printMetaLine" style="font-size:12px;color:#444;margin-top:4px;"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="top-header">
+      <div class="header-brand-row">
+        <div class="brand-right">
+          <div class="brand-logo-box" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+              <path d="M32 6C19 18 13 30 13 40C13 50.5 21.5 58 32 58C42.5 58 51 50.5 51 40C51 30 45 18 32 6Z" stroke="#d4af37" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M32 22V50M32 39L22 30M32 39L42 30M32 29L25 22M32 29L39 22" stroke="#e5c45c" stroke-width="3.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-titles">
+            <div class="brand-main-title"><span class="gold">DR A.SH</span> EVALUATION V10</div>
+            <div class="brand-sub-title">
+              <span>نظام التقييم الحقلي | 18 Crop Trials</span>
+              <span class="offline-pill"><span class="offline-dot"></span> Offline Ready</span>
+            </div>
+          </div>
+        </div>
+        <button class="quick-crop-btn" id="headerCropBtn" onclick="openCropModal()" title="تبديل المحصول">
+          <span class="crop-svg-sm" id="headerCropSvg"></span>
+          <span class="chev">▾</span>
+        </button>
+      </div>
+
+      <!-- 7 TABS -->
+      <nav class="tabs-bar" id="tabsBar">
+        <button class="tab-btn active" data-tab="eval" onclick="switchTab('eval')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+          <span>نموذج التقييم</span>
+        </button>
+        <button class="tab-btn" data-tab="compare" onclick="switchTab('compare')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg>
+          <span>المقارنات</span>
+        </button>
+        <button class="tab-btn" data-tab="production" onclick="switchTab('production')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8h14M6 8l-2 6h4l-2-6zM18 8l-2 6h4l-2-6z"/></svg>
+          <span>الإنتاج</span>
+        </button>
+        <button class="tab-btn" data-tab="desc" onclick="switchTab('desc')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/></svg>
+          <span>الوصف التلقائي</span>
+        </button>
+        <button class="tab-btn" data-tab="export" onclick="switchTab('export')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span>التصدير والنسخ</span>
+        </button>
+        <button class="tab-btn" data-tab="layout" onclick="switchTab('layout')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>تخطيط التجربة</span>
+        </button>
+        <button class="tab-btn" data-tab="fieldday" onclick="switchTab('fieldday')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>يوم الحقل</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContainer"></main>
+  </div>
+
+  <!-- HIDDEN FILE INPUTS -->
+  <input type="file" id="excelImportInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleSpreadsheetImport(event)" />
+  <input type="file" id="jsonImportInput" accept=".json" style="display:none" onchange="handleJsonImport(event)" />
+  <input type="file" id="photoUploadInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoUpload(event)" />
+
+  <!-- 18 CROPS MODAL -->
+  <div class="modal-backdrop" id="cropModal" onclick="if(event.target===this) closeCropModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div style="font-weight:800;font-size:15px;">🌱 اختر المحصول (18 محصولاً رئيسياً)</div>
+        <button onclick="closeCropModal()" style="background:rgba(255,255,255,0.14);border:none;color:#fff;width:32px;height:32px;border-radius:10px;font-size:18px;cursor:pointer;">×</button>
+      </div>
+      <div class="modal-body" id="cropModalGrid"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+<script>
+'use strict';
+
+// ============================================================
+// 1. ENGLISH DIGITS & DATE UTILITIES
+// ============================================================
+function toEnDigits(val) {
+  if (val === null || val === undefined) return '';
+  return String(val)
+    .replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)])
+    .replace(/[۰-۹]/g, d => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)]);
+}
+
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return toEnDigits(`${y}-${m}-${day}`);
+}
+
+function formatDMY(iso) {
+  if (!iso) return '-';
+  const p = toEnDigits(iso).split('-');
+  if (p.length === 3) return `${p[2]}-${p[1]}-${p[0]}`;
+  return toEnDigits(iso);
+}
+
+function addDaysISO(iso, delta) {
+  if (!iso) return '-';
+  const parts = toEnDigits(iso).split('-').map(Number);
+  if (parts.length !== 3 || parts.some(isNaN)) return '-';
+  const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  d.setUTCDate(d.getUTCDate() + delta);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function diffDays(fromIso, toIso) {
+  if (!fromIso) return null;
+  const a = new Date(toEnDigits(fromIso) + 'T00:00:00Z');
+  const b = new Date((toIso ? toEnDigits(toIso) : todayISO()) + 'T00:00:00Z');
+  if (isNaN(a) || isNaN(b)) return null;
+  return Math.max(0, Math.round((b - a) / 86400000));
+}
+
+function nowTimestamp() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function escHtml(s) {
+  return toEnDigits(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toastBox');
+  t.textContent = toEnDigits(msg);
+  t.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Enforce English digits globally on all inputs
+document.addEventListener('input', e => {
+  const el = e.target;
+  if ((el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.type !== 'file' && el.type !== 'date' && el.type !== 'checkbox') {
+    const converted = toEnDigits(el.value);
+    if (converted !== el.value) {
+      const pos = el.selectionStart;
+      el.value = converted;
+      if (pos !== null) try { el.setSelectionRange(pos, pos); } catch(_) {}
+    }
+  }
+}, true);
+
+// ============================================================
+// 2. 18 UNIQUE CROP SVG ILLUSTRATIONS
+// ============================================================
+const CROP_SVGS = {
+  indeterminate_tomato: `<svg viewBox="0 0 40 40"><circle cx="20" cy="23" r="13" fill="#dc2626"/><ellipse cx="15" cy="19" rx="3.2" ry="2" fill="#fca5a5" opacity="0.65"/><path d="M20 11L16 6M20 11L24 6M20 11L13 11M20 11L27 11M20 11V4" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  determinate_tomato: `<svg viewBox="0 0 40 40"><ellipse cx="20" cy="23" rx="14" ry="11.5" fill="#e11d48"/><circle cx="14" cy="20" r="2.2" fill="#fda4af" opacity="0.7"/><path d="M20 12L15 7M20 12L25 7M20 12V6" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  gh_cucumber: `<svg viewBox="0 0 40 40"><path d="M10 31C14 25 22 15 30 9" stroke="#15803d" stroke-width="9" stroke-linecap="round"/><path d="M12 29C16 23 23 15 29 10" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 4"/><path d="M30 9L33 6" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  of_cucumber: `<svg viewBox="0 0 40 40"><path d="M9 28C15 23 23 17 31 12" stroke="#166534" stroke-width="11" stroke-linecap="round"/><circle cx="16" cy="23" r="1.2" fill="#bbf7d0"/><circle cx="22" cy="19" r="1.2" fill="#bbf7d0"/><circle cx="27" cy="15" r="1.2" fill="#bbf7d0"/></svg>`,
+  eggplant: `<svg viewBox="0 0 40 40"><path d="M25 11C28 18 29 29 21 34C14 38 9 32 12 24C14 18 19 13 25 11Z" fill="#581c87"/><ellipse cx="17" cy="26" rx="2.5" ry="5" transform="rotate(20 17 26)" fill="#a855f7" opacity="0.45"/><path d="M25 11C22 10 20 12 19 14L27 15C27 12 27 9 25 11Z" fill="#15803d"/><path d="M26 10L29 5" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  hot_pepper: `<svg viewBox="0 0 40 40"><path d="M27 11C27 22 21 31 10 34C17 29 19 20 20 12Z" fill="#dc2626"/><path d="M23 11L25 6" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="23.5" cy="11.5" rx="4" ry="2" fill="#16a34a"/></svg>`,
+  sweet_pepper: `<svg viewBox="0 0 40 40"><rect x="10" y="13" width="20" height="21" rx="7" fill="#eab308"/><path d="M16 14V32M24 14V32" stroke="#ca8a04" stroke-width="1.8"/><path d="M20 13V7M17 13H23" stroke="#15803d" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+  zucchini: `<svg viewBox="0 0 40 40"><path d="M11 31C16 25 22 18 29 11" stroke="#65a30d" stroke-width="11" stroke-linecap="round"/><path d="M13 29C17 24 22 18 27 13" stroke="#bef264" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/><path d="M29 11L33 7" stroke="#3f6212" stroke-width="3" stroke-linecap="round"/></svg>`,
+  pumpkin: `<svg viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="15" ry="11" fill="#ea580c"/><ellipse cx="20" cy="24" rx="9" ry="11" fill="#f97316"/><ellipse cx="20" cy="24" rx="4" ry="11" fill="#fb923c"/><path d="M20 13C20 9 23 7 25 6" stroke="#166534" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`,
+  beans: `<svg viewBox="0 0 40 40"><path d="M11 10C10 21 18 31 30 31" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round" fill="none"/><path d="M17 8C16 18 22 25 32 25" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg>`,
+  onion: `<svg viewBox="0 0 40 40"><path d="M20 11C13 15 9 20 9 26C9 32 14 35 20 35C26 35 31 32 31 26C31 20 27 15 20 11Z" fill="#d97706"/><path d="M20 11C16 17 15 26 20 35M20 11C24 17 25 26 20 35" stroke="#f59e0b" stroke-width="1.5" fill="none"/><path d="M20 11L17 5M20 11V4M20 11L23 5" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/></svg>`,
+  carrot: `<svg viewBox="0 0 40 40"><path d="M26 13L11 33L16 13Z" fill="#ea580c" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"/><path d="M18 19L23 20M15 24L19 25" stroke="#fed7aa" stroke-width="1.8" stroke-linecap="round"/><path d="M21 12L17 5M21 12V4M21 12L26 6" stroke="#16a34a" stroke-width="2.3" stroke-linecap="round"/></svg>`,
+  broccoli: `<svg viewBox="0 0 40 40"><path d="M17 24H23L22 35H18Z" fill="#65a30d"/><circle cx="14" cy="18" r="7" fill="#15803d"/><circle cx="26" cy="18" r="7" fill="#15803d"/><circle cx="20" cy="13" r="7.5" fill="#16a34a"/></svg>`,
+  cabbage: `<svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="14" fill="#4ade80"/><path d="M11 16C15 11 25 11 29 16C26 24 16 28 11 24Z" fill="#22c55e"/><path d="M15 20C18 17 23 17 25 21C22 25 17 25 15 20Z" fill="#86efac"/></svg>`,
+  cauliflower: `<svg viewBox="0 0 40 40"><path d="M8 22C8 31 14 35 20 35C26 35 32 31 32 22Z" fill="#22c55e"/><circle cx="15" cy="18" r="6.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="25" cy="18" r="6.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="20" cy="13" r="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/></svg>`,
+  watermelon: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#15803d"/><path d="M14 7C12 15 12 25 14 33M20 6V34M26 7C28 15 28 25 26 33" stroke="#86efac" stroke-width="2.2" fill="none" opacity="0.65"/></svg>`,
+  melon: `<svg viewBox="0 0 40 40"><ellipse cx="20" cy="21" rx="14" ry="12" fill="#facc15"/><path d="M13 11C10 18 10 24 13 31M20 9V33M27 11C30 18 30 24 27 31" stroke="#ca8a04" stroke-width="1.4" fill="none" opacity="0.55"/></svg>`,
+  lettuce: `<svg viewBox="0 0 40 40"><circle cx="14" cy="20" r="9" fill="#4ade80"/><circle cx="26" cy="20" r="9" fill="#22c55e"/><circle cx="20" cy="16" r="9.5" fill="#86efac"/><path d="M20 28V16M20 22L14 18M20 22L26 18" stroke="#15803d" stroke-width="1.6" stroke-linecap="round"/></svg>`
+};
+
+// ============================================================
+// 3. RATING SCALES (DESCRIPTIVE LABELS INSIDE BUTTONS 5 -> 1)
+// ============================================================
+const SCALES = {
+  standard: [
+    { v: 5, l: 'ممتاز' }, { v: 4, l: 'جيد جداً' }, { v: 3, l: 'متوسط' }, { v: 2, l: 'ضعيف' }, { v: 1, l: 'سيء جداً' }
+  ],
+  firmness: [
+    { v: 5, l: 'صلب جداً' }, { v: 4, l: 'صلب' }, { v: 3, l: 'متوسط' }, { v: 2, l: 'لين' }, { v: 1, l: 'طري جداً' }
+  ],
+  shelflife: [
+    { v: 5, l: 'طويل جداً' }, { v: 4, l: 'طويل' }, { v: 3, l: 'متوسط' }, { v: 2, l: 'قصير' }, { v: 1, l: 'سريع التلف' }
+  ],
+  defect: [
+    { v: 5, l: 'سليم تماماً' }, { v: 4, l: 'نادر جداً' }, { v: 3, l: 'خفيف' }, { v: 2, l: 'واضح' }, { v: 1, l: 'شديد' }
+  ],
+  taste: [
+    { v: 5, l: 'ممتاز جداً' }, { v: 4, l: 'عالي' }, { v: 3, l: 'مقبول' }, { v: 2, l: 'ضعيف' }, { v: 1, l: 'غير مقبول' }
+  ],
+  color: [
+    { v: 5, l: 'مثالي جداً' }, { v: 4, l: 'جيد جداً' }, { v: 3, l: 'متوسط' }, { v: 2, l: 'باهت' }, { v: 1, l: 'سيء' }
+  ],
+  gloss: [
+    { v: 5, l: 'لمعة قوية' }, { v: 4, l: 'لامع' }, { v: 3, l: 'متوسط' }, { v: 2, l: 'قليل' }, { v: 1, l: 'مطفي' }
+  ],
+  vigor: [
+    { v: 5, l: 'قوي جداً' }, { v: 4, l: 'قوي' }, { v: 3, l: 'متوسط' }, { v: 2, l: 'ضعيف' }, { v: 1, l: 'متقزم' }
+  ],
+  uniformity: [
+    { v: 5, l: 'متجانس جداً' }, { v: 4, l: 'متجانس' }, { v: 3, l: 'متوسط' }, { v: 2, l: 'متفاوت' }, { v: 1, l: 'عشوائي' }
+  ]
+};
+
+// ============================================================
+// 4. ALL 18 CROPS DEFINITIONS (SEPARATED TRAITS, TYPES, DAYS)
+// ============================================================
+function buildSections(extraGrowth, extraFruit, extraTolerance) {
+  return [
+    {
+      id: 'growth',
+      title: 'النمو الخضري وقوة النبات (Plant Habit & Vigor)',
+      fields: [
+        { k: 'plantVigor', label: 'قوة النمو الخضري (Plant Vigor)', type: 'rate', scale: 'vigor' },
+        { k: 'foliageCover', label: 'التغطية الورقية (Foliage Cover)', type: 'rate', scale: 'standard' },
+        { k: 'internode', label: 'طول السلاميات (Internode Length)', type: 'select', options: ['قصيرة (Short)', 'متوسطة (Medium)', 'طويلة (Long)'] },
+        ...extraGrowth
+      ]
+    },
+    {
+      id: 'flowering',
+      title: 'الإزهار والعقد والتبكير (Flowering, Set & Earliness)',
+      fields: [
+        { k: 'firstHarvestDays', label: 'التبكير / أول قطفة (1st Harvest DAT)', type: 'number', unit: 'DAT' },
+        { k: 'heatSet', label: 'تحمل العقد للحرارة (Heat Fruit Set)', type: 'rate', scale: 'standard' },
+        { k: 'coldSet', label: 'تحمل العقد للبرودة (Cold Fruit Set)', type: 'rate', scale: 'standard' },
+        { k: 'uniformity', label: 'تجانس الثمار / المحصول (Uniformity)', type: 'rate', scale: 'uniformity' }
+      ]
+    },
+    {
+      id: 'fruit',
+      title: 'صفات الثمرة والجودة (Fruit Traits & Quality)',
+      fields: [
+        ...extraFruit,
+        { k: 'fruitColor', label: 'لون الثمرة (Fruit Color)', type: 'rate', scale: 'color' },
+        { k: 'fruitGloss', label: 'لمعة الثمرة (Fruit Glossiness)', type: 'rate', scale: 'gloss' },
+        { k: 'firmness', label: 'صلابة الثمرة (Firmness)', type: 'rate', scale: 'firmness' },
+        { k: 'shelfLife', label: 'العمر التخزيني (Shelf-Life)', type: 'rate', scale: 'shelflife' },
+        { k: 'taste', label: 'الطعم والنكهة (Taste)', type: 'rate', scale: 'taste' }
+      ]
+    },
+    {
+      id: 'tolerance',
+      title: 'التحمل والأمراض والعيوب (Tolerance, Diseases & Defects)',
+      fields: [
+        { k: 'heatTol', label: 'تحمل الحرارة (Heat Tolerance)', type: 'rate', scale: 'standard' },
+        { k: 'coldTol', label: 'تحمل البرودة (Cold Tolerance)', type: 'rate', scale: 'standard' },
+        { k: 'salinityTol', label: 'تحمل الملوحة (Salinity Tolerance)', type: 'rate', scale: 'standard' },
+        ...extraTolerance
+      ]
+    }
+  ];
+}
+
+const CROPS = [
+  {
+    id: 'indeterminate_tomato', ar: 'الطماطم المحمية', en: 'Indeterminate Tomato', envType: 'protected', nurseryDays: 32, fieldDays: 75,
+    sections: buildSections(
+      [
+        { k: 'plantHabit', label: 'طبيعة النمو (Plant Habit)', type: 'select', options: ['مفتوح (Open)', 'شبه مفتوح (Semi-Open)', 'كثيف (Dense)'] },
+        { k: 'trussType', label: 'طبيعة العنقود (Truss Type)', type: 'select', options: ['عنقودي منتظم (Fishbone TOV)', 'مفرد (Single)', 'متفرع (Branched)'] },
+        { k: 'fruitsPerTruss', label: 'عدد الثمار بالعنقود (Fruits / Truss)', type: 'number', unit: 'fruits' }
+      ],
+      [
+        { k: 'fruitShape', label: 'شكل الثمرة (Fruit Shape)', type: 'select', options: ['دائري (Round)', 'دائري مسطح (Deep Oblate)', 'بيضاوي (Oval)', 'بلومي (Plum)', 'شيري (Cherry)'] },
+        { k: 'fruitWeight', label: 'متوسط وزن الثمرة (Fruit Weight g)', type: 'number', unit: 'g' },
+        { k: 'brix', label: 'نسبة السكر (Brix %)', type: 'number', unit: '%' },
+        { k: 'calyxQuality', label: 'جودة ونضارة الكأس (Calyx Quality)', type: 'rate', scale: 'standard' }
+      ],
+      [
+        { k: 'cracking', label: 'الخلو من التشقق (Cracking Resistance)', type: 'rate', scale: 'defect' },
+        { k: 'ber', label: 'الخلو من عفن الطرف الزهري (BER)', type: 'rate', scale: 'defect' },
+        { k: 'tylc', label: 'تحمل فيروس تجعد الأوراق (TYLCV)', type: 'rate', scale: 'defect' },
+        { k: 'nem', label: 'تحمل النيماتودا / الذبول (Nematode/Fusarium)', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'determinate_tomato', ar: 'الطماطم المكشوفة', en: 'Determinate Tomato', envType: 'open', nurseryDays: 32, fieldDays: 70,
+    sections: buildSections(
+      [
+        { k: 'plantHabit', label: 'طبيعة العرش (Bush Habit)', type: 'select', options: ['قائم (Erect)', 'شبه قائم (Semi-Erect)', 'مفترش (Spreading)'] },
+        { k: 'sunscaldCover', label: 'حماية الثمار من لسعة الشمس', type: 'rate', scale: 'standard' }
+      ],
+      [
+        { k: 'fruitShape', label: 'شكل الثمرة (Fruit Shape)', type: 'select', options: ['بلومي (Saladette/Plum)', 'دائري (Round)', 'مربع (Blocky)', 'بيضاوي (Oval)'] },
+        { k: 'fruitWeight', label: 'متوسط وزن الثمرة (g)', type: 'number', unit: 'g' },
+        { k: 'brix', label: 'نسبة السكر (Brix %)', type: 'number', unit: '%' },
+        { k: 'jointless', label: 'سهولة انفصال العنق (Jointless)', type: 'select', options: ['سهل الانفصال (Jointless)', 'عادي (Jointed)'] }
+      ],
+      [
+        { k: 'cracking', label: 'الخلو من التشقق (Cracking)', type: 'rate', scale: 'defect' },
+        { k: 'sunscald', label: 'الخلو من لسعة الشمس (Sunscald)', type: 'rate', scale: 'defect' },
+        { k: 'tylc', label: 'تحمل TYLCV', type: 'rate', scale: 'defect' },
+        { k: 'earlyBlight', label: 'تحمل اللفحة المبكرة (Early Blight)', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'gh_cucumber', ar: 'الخيار المحمي', en: 'Greenhouse Cucumber', envType: 'protected', nurseryDays: 18, fieldDays: 42,
+    sections: buildSections(
+      [
+        { k: 'flowerType', label: 'طبيعة الإثمار (Fruiting Habit)', type: 'select', options: ['أحادي الثمار (Single)', 'متعدد الثمار (Multi-fruited)', 'مختلط (Semi-Multi)'] },
+        { k: 'sideShoots', label: 'قوة الأفرع الجانبية (Side Shoots)', type: 'rate', scale: 'standard' }
+      ],
+      [
+        { k: 'fruitLength', label: 'طول الثمرة (Fruit Length cm)', type: 'number', unit: 'cm' },
+        { k: 'fruitDiameter', label: 'قطر الثمرة (Fruit Diameter cm)', type: 'number', unit: 'cm' },
+        { k: 'ribbing', label: 'التضليع (Ribbing)', type: 'select', options: ['ناعم (Smooth)', 'تضليع خفيف (Slightly Ribbed)', 'مضلع (Ribbed)'] },
+        { k: 'necking', label: 'تناسق العنق (No Necking)', type: 'rate', scale: 'standard' }
+      ],
+      [
+        { k: 'pm', label: 'تحمل البياض الدقيقي (Powdery Mildew)', type: 'rate', scale: 'defect' },
+        { k: 'dm', label: 'تحمل البياض الزغبي (Downy Mildew)', type: 'rate', scale: 'defect' },
+        { k: 'cvyv', label: 'تحمل الفيروسات (CVYV/CYSDV/ZYMV)', type: 'rate', scale: 'defect' },
+        { k: 'abortion', label: 'الخلو من إجهاض الثمار (Abortion)', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'of_cucumber', ar: 'الخيار المكشوف', en: 'Open-Field Cucumber', envType: 'open', nurseryDays: 18, fieldDays: 45,
+    sections: buildSections(
+      [
+        { k: 'sexType', label: 'نوع الأزهار (Sex Expression)', type: 'select', options: ['مؤنث بالكامل (Gynoecious)', 'أحادي المسكن (Monoecious)', 'بارثينوكاربي (Parthenocarpic)'] }
+      ],
+      [
+        { k: 'fruitLength', label: 'طول الثمرة (cm)', type: 'number', unit: 'cm' },
+        { k: 'fruitDiameter', label: 'قطر الثمرة (cm)', type: 'number', unit: 'cm' },
+        { k: 'spines', label: 'طبيعة الأشواك (Spines)', type: 'select', options: ['ناعم بدون أشواك', 'أشواك خفيفة بيضاء', 'أشواك متوسطة'] }
+      ],
+      [
+        { k: 'pm', label: 'تحمل البياض الدقيقي (PM)', type: 'rate', scale: 'defect' },
+        { k: 'dm', label: 'تحمل البياض الزغبي (DM)', type: 'rate', scale: 'defect' },
+        { k: 'cmv', label: 'تحمل فيروس الموزاييك (CMV/ZYMV)', type: 'rate', scale: 'defect' },
+        { k: 'bitterness', label: 'الخلو من المرارة (Bitterness Free)', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'eggplant', ar: 'الباذنجان', en: 'Eggplant', envType: 'dual', nurseryDays: 40, fieldDays: 70,
+    sections: buildSections(
+      [
+        { k: 'calyxSpines', label: 'أشواك الكأس (Calyx Spines)', type: 'select', options: ['عديم الأشواك (Spineless)', 'أشواك خفيفة جداً', 'أشواك واضحة'] }
+      ],
+      [
+        { k: 'eggType', label: 'طراز الثمرة (Type)', type: 'select', options: ['عجمي كلاسيك (Classic Oval)', 'نصف طويل (Half-Long)', 'طويل رفيع (Long)', 'مخطط (Striped)', 'أبيض (White)'] },
+        { k: 'fruitLength', label: 'طول الثمرة (cm)', type: 'number', unit: 'cm' },
+        { k: 'fruitWeight', label: 'متوسط وزن الثمرة (g)', type: 'number', unit: 'g' },
+        { k: 'seediness', label: 'قلة البذور باللب (Low Seediness)', type: 'rate', scale: 'standard' },
+        { k: 'calyxColor', label: 'خضار ونضارة الكأس (Calyx Greenness)', type: 'rate', scale: 'color' }
+      ],
+      [
+        { k: 'verticillium', label: 'تحمل الذبول (Verticillium/Fusarium)', type: 'rate', scale: 'defect' },
+        { k: 'mites', label: 'تحمل الإجهاد والعناكب', type: 'rate', scale: 'defect' },
+        { k: 'bronzing', label: 'الخلو من التلون البرونزي للثمرة', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'hot_pepper', ar: 'الفلفل الحار', en: 'Hot Pepper', envType: 'dual', nurseryDays: 40, fieldDays: 75,
+    sections: buildSections(
+      [
+        { k: 'plantHabit', label: 'طبيعة النبات', type: 'select', options: ['قائم قوي', 'شبه قائم', 'متفرع كثيف'] }
+      ],
+      [
+        { k: 'pepperType', label: 'طراز الفلفل الحار', type: 'select', options: ['هوت سليم (Cayenne/Slim)', 'هالابينو (Jalapeno)', 'شيري حار', 'شارليستون حار', 'قرن غزال'] },
+        { k: 'fruitLength', label: 'طول القرن (cm)', type: 'number', unit: 'cm' },
+        { k: 'fruitDiameter', label: 'قطر القرن (cm)', type: 'number', unit: 'cm' },
+        { k: 'pungency', label: 'درجة الحرارة / الحرافة (Pungency)', type: 'rate', scale: 'standard' },
+        { k: 'wallThick', label: 'سماكة الجدار (Wall Thickness)', type: 'rate', scale: 'firmness' }
+      ],
+      [
+        { k: 'tmv', label: 'تحمل الفيروسات (TMV/TSWV/PVY)', type: 'rate', scale: 'defect' },
+        { k: 'phytophthora', label: 'تحمل عفن الساق والجذور', type: 'rate', scale: 'defect' },
+        { k: 'ber', label: 'الخلو من عفن الطرف الزهري', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'sweet_pepper', ar: 'الفلفل الحلو', en: 'Sweet Pepper', envType: 'dual', nurseryDays: 40, fieldDays: 80,
+    sections: buildSections(
+      [
+        { k: 'settingPattern', label: 'استمرارية العقد (Continuous Set)', type: 'rate', scale: 'standard' }
+      ],
+      [
+        { k: 'pepperType', label: 'طراز الفلفل الحلو', type: 'select', options: ['بلوكي (California Wonder)', 'لامويو (Lamuyo)', 'كابيا (Kapia)', 'كونو دي تورو (Cono di Toro)', 'ماركوني (Marconi)', 'شارليستون'] },
+        { k: 'ripeColor', label: 'لون النضج التجاري', type: 'select', options: ['أخضر غامق ⬅ أحمر', 'أخضر ⬅ أصفر', 'أخضر ⬅ برتقالي', 'أخضر فاتح (عربي)'] },
+        { k: 'fruitLength', label: 'طول الثمرة (cm)', type: 'number', unit: 'cm' },
+        { k: 'fruitDiameter', label: 'عرض/قطر الثمرة (cm)', type: 'number', unit: 'cm' },
+        { k: 'fruitWeight', label: 'متوسط الوزن (g)', type: 'number', unit: 'g' },
+        { k: 'wallThick', label: 'سماكة اللحم (Wall Thickness)', type: 'rate', scale: 'firmness' }
+      ],
+      [
+        { k: 'tmv', label: 'تحمل TMV / TSWV', type: 'rate', scale: 'defect' },
+        { k: 'pm', label: 'تحمل البياض الدقيقي', type: 'rate', scale: 'defect' },
+        { k: 'silvering', label: 'الخلو من التفضض والتشقق', type: 'rate', scale: 'defect' },
+        { k: 'ber', label: 'الخلو من عفن الطرف الزهري', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'zucchini', ar: 'الكوسا', en: 'Zucchini / Squash', envType: 'dual', nurseryDays: 15, fieldDays: 42,
+    sections: buildSections(
+      [
+        { k: 'plantHabit', label: 'انفتاح قلب النبات (Open Bush)', type: 'rate', scale: 'standard' },
+        { k: 'petioleSpines', label: 'نعومة الأعناق (Low Spines)', type: 'rate', scale: 'standard' }
+      ],
+      [
+        { k: 'zucType', label: 'طراز الكوسا', type: 'select', options: ['كوسا عربي فاتح (Lebanese)', 'أخضر داكن (Dark Green)', 'أخضر متوسط (Medium Green)', 'مخطط (Grey Zucchini)'] },
+        { k: 'fruitLength', label: 'طول الثمرة (cm)', type: 'number', unit: 'cm' },
+        { k: 'fruitDiameter', label: 'قطر الثمرة (cm)', type: 'number', unit: 'cm' },
+        { k: 'cylindrical', label: 'الاستقامة والشكل الأسطواني', type: 'rate', scale: 'uniformity' },
+        { k: 'flowerScar', label: 'صغر أثر الزهرة (Small Blossom Scar)', type: 'rate', scale: 'standard' }
+      ],
+      [
+        { k: 'zymv', label: 'تحمل ZYMV', type: 'rate', scale: 'defect' },
+        { k: 'wmv', label: 'تحمل WMV / CMV', type: 'rate', scale: 'defect' },
+        { k: 'slcv', label: 'تحمل فيروس تجعد أوراق الكوسا (SLCV)', type: 'rate', scale: 'defect' },
+        { k: 'pm', label: 'تحمل البياض الدقيقي (PM)', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'pumpkin', ar: 'القرع', en: 'Pumpkin', envType: 'open', nurseryDays: 18, fieldDays: 90,
+    sections: buildSections(
+      [{ k: 'vineVigor', label: 'قوة المدادات (Vine Vigor)', type: 'rate', scale: 'vigor' }],
+      [
+        { k: 'pumpType', label: 'طراز القرع', type: 'select', options: ['بتيرنت (Butternut)', 'عسلي مسطح (Flat/Musquee)', 'دائري برتقالي', 'كابوتشا (Kabocha)'] },
+        { k: 'fruitWeight', label: 'متوسط وزن الثمرة (kg)', type: 'number', unit: 'kg' },
+        { k: 'fleshColor', label: 'لون اللب الداخلي (Flesh Color)', type: 'rate', scale: 'color' },
+        { k: 'brix', label: 'نسبة السكر (Brix %)', type: 'number', unit: '%' }
+      ],
+      [
+        { k: 'pm', label: 'تحمل البياض الدقيقي', type: 'rate', scale: 'defect' },
+        { k: 'virus', label: 'تحمل الفيروسات (ZYMV/WMV)', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'beans', ar: 'الفاصوليا', en: 'Beans', envType: 'dual', nurseryDays: 0, fieldDays: 55,
+    sections: buildSections(
+      [
+        { k: 'beanHabit', label: 'طبيعة النمو', type: 'select', options: ['قزمية (Bush)', 'متسلقة (Pole / Climbing)'] },
+        { k: 'podSetHeight', label: 'ارتفاع حمل القرون عن الأرض', type: 'rate', scale: 'standard' }
+      ],
+      [
+        { k: 'podType', label: 'طراز القرن', type: 'select', options: ['أسطواني رفيع (Fine/Round)', 'عريض مسطح (Flat/Romano)', 'شمعي أصفر (Wax)'] },
+        { k: 'podLength', label: 'طول القرن (cm)', type: 'number', unit: 'cm' },
+        { k: 'stringless', label: 'الخلو من الخيوط (Stringless)', type: 'rate', scale: 'defect' }
+      ],
+      [
+        { k: 'rust', label: 'تحمل الصدأ (Rust)', type: 'rate', scale: 'defect' },
+        { k: 'bcmv', label: 'تحمل فيروس الموزاييك (BCMV)', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'onion', ar: 'البصل', en: 'Onion', envType: 'open', nurseryDays: 55, fieldDays: 110,
+    sections: buildSections(
+      [{ k: 'dayLength', label: 'طول النهار', type: 'select', options: ['نهار قصير (Short Day)', 'نهار متوسط (Intermediate)', 'نهار طويل (Long Day)'] }],
+      [
+        { k: 'bulbColor', label: 'لون القشرة', type: 'select', options: ['أصفر ذهبي (Yellow)', 'أحمر غامق (Red)', 'أبيض ناصع (White)', 'برونزي'] },
+        { k: 'bulbShape', label: 'شكل البصلة', type: 'select', options: ['كروي (Globe)', 'مغزلي/جرانكس (Granex)', 'مسطح (Flat)'] },
+        { k: 'bulbDiameter', label: 'قطر البصلة (mm)', type: 'number', unit: 'mm' },
+        { k: 'singleCenter', label: 'أحادية المركز (Single Center)', type: 'rate', scale: 'standard' },
+        { k: 'skinRetention', label: 'تماسك القشرة الخارجية', type: 'rate', scale: 'firmness' }
+      ],
+      [
+        { k: 'bolting', label: 'مقاومة الإزهار المبكر (Bolting)', type: 'rate', scale: 'defect' },
+        { k: 'pinkRoot', label: 'تحمل الجذر الوردي (Pink Root)', type: 'rate', scale: 'defect' },
+        { k: 'dm', label: 'تحمل البياض الزغبي', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'carrot', ar: 'الجزر', en: 'Carrot', envType: 'open', nurseryDays: 0, fieldDays: 95,
+    sections: buildSections(
+      [{ k: 'topStrength', label: 'قوة العرش للحصاد (Top Strength)', type: 'rate', scale: 'vigor' }],
+      [
+        { k: 'carrotType', label: 'طراز الجزر', type: 'select', options: ['نانتس (Nantes)', 'كوروودا (Kuroda)', 'شانتيناي (Chantenay)', 'إمبيراتور (Imperator)'] },
+        { k: 'rootLength', label: 'طول الجذر (cm)', type: 'number', unit: 'cm' },
+        { k: 'rootDiameter', label: 'قطر الكتف (cm)', type: 'number', unit: 'cm' },
+        { k: 'coreQuality', label: 'صغر وتلون القلب الداخلي (Core)', type: 'rate', scale: 'color' }
+      ],
+      [
+        { k: 'greenShoulder', label: 'الخلو من الكتف الأخضر', type: 'rate', scale: 'defect' },
+        { k: 'forking', label: 'الخلو من التشعب والتشقق', type: 'rate', scale: 'defect' },
+        { k: 'alternaria', label: 'تحمل لفحة الأوراق (Alternaria)', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'broccoli', ar: 'البروكلي', en: 'Broccoli', envType: 'open', nurseryDays: 32, fieldDays: 68,
+    sections: buildSections(
+      [{ k: 'sideShootFree', label: 'قلة الأفرع الجانبية (Clean Stem)', type: 'rate', scale: 'standard' }],
+      [
+        { k: 'headWeight', label: 'متوسط وزن الرأس (g)', type: 'number', unit: 'g' },
+        { k: 'headDome', label: 'استدارة وتقوس القرص (Dome Shape)', type: 'rate', scale: 'uniformity' },
+        { k: 'beadFine', label: 'نعومة وتماسك الحبيبات (Fine Beads)', type: 'rate', scale: 'firmness' }
+      ],
+      [
+        { k: 'hollowStem', label: 'الخلو من الساق المجوف (Hollow Stem)', type: 'rate', scale: 'defect' },
+        { k: 'purpling', label: 'الخلو من التلون البنفسجي بالبرد', type: 'rate', scale: 'defect' },
+        { k: 'blackRot', label: 'تحمل العفن الأسود (Black Rot)', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'cabbage', ar: 'الملفوف', en: 'Cabbage', envType: 'open', nurseryDays: 32, fieldDays: 75,
+    sections: buildSections(
+      [{ k: 'wrapperLeaves', label: 'الأوراق الخارجية الحامية', type: 'rate', scale: 'standard' }],
+      [
+        { k: 'cabType', label: 'طراز الملفوف', type: 'select', options: ['أخضر دائري (Round Green)', 'مسطح (Flat/Drumhead)', 'أحمر (Red)', 'مخروطي (Pointed)'] },
+        { k: 'headWeight', label: 'متوسط وزن الرأس (kg)', type: 'number', unit: 'kg' },
+        { k: 'internalCore', label: 'قصر الساق الداخلي (Short Core)', type: 'rate', scale: 'standard' },
+        { k: 'density', label: 'انضغاط وكثافة الرأس (Head Density)', type: 'rate', scale: 'firmness' }
+      ],
+      [
+        { k: 'splitting', label: 'مقاومة انفجار الرأس (Field Holding)', type: 'rate', scale: 'defect' },
+        { k: 'blackRot', label: 'تحمل العفن الأسود (Black Rot)', type: 'rate', scale: 'defect' },
+        { k: 'tipburn', label: 'الخلو من احتراق الحواف (Tipburn)', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'cauliflower', ar: 'الزهرة', en: 'Cauliflower', envType: 'open', nurseryDays: 32, fieldDays: 72,
+    sections: buildSections(
+      [{ k: 'selfWrap', label: 'الالتفاف الذاتي للأوراق (Self-Blanching)', type: 'rate', scale: 'standard' }],
+      [
+        { k: 'curdWeight', label: 'متوسط وزن القرص (kg)', type: 'number', unit: 'kg' },
+        { k: 'whiteness', label: 'ناصعية البياض (Curd Whiteness)', type: 'rate', scale: 'color' },
+        { k: 'curdDensity', label: 'تماسك واندماج القرص', type: 'rate', scale: 'firmness' }
+      ],
+      [
+        { k: 'riciness', label: 'الخلو من التفرط / الرزية (Riciness)', type: 'rate', scale: 'defect' },
+        { k: 'bracting', label: 'الخلو من الأوراق داخل القرص (Bracting)', type: 'rate', scale: 'defect' },
+        { k: 'blackRot', label: 'تحمل العفن الأسود', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'watermelon', ar: 'البطيخ', en: 'Watermelon', envType: 'open', nurseryDays: 25, fieldDays: 80,
+    sections: buildSections(
+      [{ k: 'vineCover', label: 'تغطية العرش للثمار من الشمس', type: 'rate', scale: 'standard' }],
+      [
+        { k: 'wmType', label: 'طراز البطيخ', type: 'select', options: ['كريمسون سويت (Crimson Sweet)', 'تشارلستون جراي', 'أسود (Sugar Baby / Black)', 'عديم البذور (Seedless)', 'ميني (Personal)'] },
+        { k: 'fruitWeight', label: 'متوسط وزن الثمرة (kg)', type: 'number', unit: 'kg' },
+        { k: 'brix', label: 'نسبة السكر (Brix %)', type: 'number', unit: '%' },
+        { k: 'fleshRed', label: 'احمرار اللب الداخلي (Flesh Redness)', type: 'rate', scale: 'color' },
+        { k: 'crispness', label: 'قرمشة اللب (Crispness)', type: 'rate', scale: 'firmness' },
+        { k: 'rindThick', label: 'ملاءمة سمك القشرة للشحن', type: 'rate', scale: 'firmness' }
+      ],
+      [
+        { k: 'hollowHeart', label: 'الخلو من القلب الأجوف (Hollow Heart)', type: 'rate', scale: 'defect' },
+        { k: 'fusarium', label: 'تحمل الفيوزاريوم (Fusarium Wilt)', type: 'rate', scale: 'defect' },
+        { k: 'anthracnose', label: 'تحمل الأنثراكنوز', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'melon', ar: 'الشمام', en: 'Melon', envType: 'dual', nurseryDays: 22, fieldDays: 75,
+    sections: buildSections(
+      [{ k: 'vineVigor', label: 'قوة العرش والتغطية', type: 'rate', scale: 'vigor' }],
+      [
+        { k: 'melonType', label: 'طراز الشمام', type: 'select', options: ['جاليا (Galia)', 'أناناس (Ananas)', 'كانتالوب (Cantaloupe)', 'هاني ديو (Honeydew)', 'شارنتيه (Charentais)', 'كناري أصفر'] },
+        { k: 'fruitWeight', label: 'متوسط وزن الثمرة (kg)', type: 'number', unit: 'kg' },
+        { k: 'brix', label: 'نسبة السكر (Brix %)', type: 'number', unit: '%' },
+        { k: 'netting', label: 'جمال وتناسق الشبكية (Netting)', type: 'rate', scale: 'uniformity' },
+        { k: 'cavity', label: 'صغر وتماسك التجويف البذري', type: 'rate', scale: 'standard' }
+      ],
+      [
+        { k: 'pm', label: 'تحمل البياض الدقيقي (PM)', type: 'rate', scale: 'defect' },
+        { k: 'fusarium', label: 'تحمل الفيوزاريوم (Fom)', type: 'rate', scale: 'defect' },
+        { k: 'cracking', label: 'مقاومة تشقق القشرة', type: 'rate', scale: 'defect' }
+      ]
+    )
+  },
+  {
+    id: 'lettuce', ar: 'الخس', en: 'Lettuce', envType: 'dual', nurseryDays: 25, fieldDays: 50,
+    sections: buildSections(
+      [{ k: 'baseClean', label: 'نظافة وانغلاق القاعدة (Base Closure)', type: 'rate', scale: 'standard' }],
+      [
+        { k: 'letType', label: 'طراز الخس', type: 'select', options: ['رومين / عربي (Romaine/Cos)', 'آيسبرغ (Iceberg)', 'باتافيا (Batavia)', 'لولو روسو / بيوندو', 'بترهيد (Butterhead)'] },
+        { k: 'headWeight', label: 'متوسط وزن الرأس (g)', type: 'number', unit: 'g' },
+        { k: 'leafCrisp', label: 'قرمشة الأوراق (Crispness)', type: 'rate', scale: 'firmness' }
+      ],
+      [
+        { k: 'bolting', label: 'مقاومة الإزهار السريع (Slow Bolting)', type: 'rate', scale: 'defect' },
+        { k: 'tipburn', label: 'مقاومة احتراق الحواف (Tipburn)', type: 'rate', scale: 'defect' },
+        { k: 'bremia', label: 'تحمل البياض الزغبي (Bremia)', type: 'rate', scale: 'defect' }
+      ]
+    )
+  }
+];
+
+function getCropDef(cropId) {
+  return CROPS.find(c => c.id === cropId) || CROPS[0];
+}
+
+// ============================================================
+// 5. STATE MANAGEMENT (INDEPENDENT KEY FOR V10)
+// ============================================================
+const STORAGE_KEY = 'dr_ash_evaluation_v10_data';
+
+function createEmptyVariety(name, company = '', plot = '', plants = 25, isControl = false) {
+  return {
+    id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+    isDivider: false,
+    name: toEnDigits(name || 'صنف جديد'),
+    company: toEnDigits(company),
+    plot: toEnDigits(plot),
+    initialPlants: Number(plants) || 25,
+    isControl: !!isControl,
+    ratings: {},
+    fields: {},
+    customCriteria: [],
+    photos: [],
+    notes: [],
+    harvests: [],
+    deadPlants: [],
+    manualDecision: 'auto'
+  };
+}
+
+function createDividerItem(houseTitle = 'البيت الثاني', houseNote = '') {
+  return {
+    id: 'div_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+    isDivider: true,
+    name: toEnDigits(houseTitle),
+    houseNote: toEnDigits(houseNote)
+  };
+}
+
+function defaultZoneForCrop(cropDef, index = 1, firstIds = []) {
+  const mode = cropDef.envType === 'open' ? 'open' : 'greenhouse';
+  const labelPrefix = mode === 'greenhouse' ? 'البيت البلاستيكي' : 'الحقل المكشوف';
+  return {
+    id: 'z_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    name: `${labelPrefix} #${index}`,
+    mode: mode,
+    note: '',
+    rows: [
+      {
+        slots: firstIds.length ? firstIds.map(id => ({ varietyId: id, plants: 25 })) : [{ varietyId: '', plants: 25 }]
+      },
+      {
+        slots: firstIds.length ? [...firstIds].reverse().map(id => ({ varietyId: id, plants: 25 })) : [{ varietyId: '', plants: 25 }]
+      }
+    ]
+  };
+}
+
+function createInitialState() {
+  const cropsData = {};
+  const fieldDaySchedule = {};
+
+  CROPS.forEach(c => {
+    fieldDaySchedule[c.id] = { nurseryDays: c.nurseryDays, fieldDays: c.fieldDays };
+
+    if (c.id === 'indeterminate_tomato') {
+      const v1 = createEmptyVariety('HS-2026 F1', 'Harvest Seeds', 'R1 - P1', 25, false);
+      v1.fields = { plantHabit: 'مفتوح (Open)', trussType: 'عنقودي منتظم (Fishbone TOV)', fruitsPerTruss: '6', firstHarvestDays: '64', fruitShape: 'دائري (Round)', fruitWeight: '185', brix: '5.4' };
+      v1.ratings = { plantVigor: 5, foliageCover: 5, heatSet: 5, coldSet: 5, uniformity: 5, fruitColor: 5, fruitGloss: 5, firmness: 5, shelfLife: 5, taste: 5, calyxQuality: 5, heatTol: 5, coldTol: 5, salinityTol: 4, cracking: 5, ber: 5, tylc: 5, nem: 5 };
+      v1.notes = [
+        { id: 'n1', category: 'إثمار / عقد', date: '2026-11-10 09:30', text: 'عقد ممتاز جداً في الحرارة والبرودة مع تجانس عالٍ في العناقيد.' },
+        { id: 'n2', category: 'جودة ثمار', date: '2026-11-22 11:15', text: 'لون أحمر داكن (Deep Red) ولمعة استثنائية مع صلابة عالية.' }
+      ];
+      v1.harvests = [
+        { id: 'h1', date: '2026-11-18', total: 34.0, marketable: 32.5, cull: 1.5 },
+        { id: 'h2', date: '2026-11-25', total: 42.5, marketable: 41.0, cull: 1.5 },
+        { id: 'h3', date: '2026-12-02', total: 46.0, marketable: 44.5, cull: 1.5 }
+      ];
+      v1.deadPlants = [
+        { id: 'd1', date: '2026-10-20', count: 1, reason: 'كسر ميكانيكي' }
+      ];
+
+      const v2 = createEmptyVariety('Commercial Check F1', 'Standard Seeds', 'R1 - P2', 25, true);
+      v2.fields = { plantHabit: 'شبه مفتوح (Semi-Open)', trussType: 'عنقودي منتظم (Fishbone TOV)', fruitsPerTruss: '5', firstHarvestDays: '68', fruitShape: 'دائري (Round)', fruitWeight: '170', brix: '4.6' };
+      v2.ratings = { plantVigor: 4, foliageCover: 4, heatSet: 3, coldSet: 4, uniformity: 4, fruitColor: 4, fruitGloss: 3, firmness: 4, shelfLife: 4, taste: 4, calyxQuality: 4, heatTol: 3, coldTol: 4, salinityTol: 4, cracking: 4, ber: 4, tylc: 4, nem: 4 };
+      v2.harvests = [
+        { id: 'h4', date: '2026-11-18', total: 28.0, marketable: 26.0, cull: 2.0 },
+        { id: 'h5', date: '2026-11-25', total: 33.5, marketable: 31.0, cull: 2.5 },
+        { id: 'h6', date: '2026-12-02', total: 35.0, marketable: 32.0, cull: 3.0 }
+      ];
+      v2.deadPlants = [
+        { id: 'd2', date: '2026-10-24', count: 2, reason: 'ذبول فيوزاريومي' }
+      ];
+
+      const div2 = createDividerItem('البيت الثاني', 'بداية أصناف البيت البلاستيكي الثاني');
+      const v3 = createEmptyVariety('HS-2027 F1', 'Harvest Seeds', 'H2 - R1 - P1', 25, false);
+      v3.fields = { plantHabit: 'مفتوح (Open)', trussType: 'عنقودي منتظم (Fishbone TOV)', fruitsPerTruss: '6', firstHarvestDays: '63', fruitWeight: '190', brix: '5.2' };
+      v3.ratings = { plantVigor: 5, foliageCover: 4, heatSet: 5, coldSet: 4, uniformity: 5, fruitColor: 5, fruitGloss: 5, firmness: 5, shelfLife: 5, taste: 4, calyxQuality: 5 };
+
+      const z1 = defaultZoneForCrop(c, 1, [v1.id, v2.id]);
+      const z2 = defaultZoneForCrop(c, 2, [v3.id]);
+      z2.note = 'البيت الثاني - المدخل من الجهة الشرقية';
+
+      cropsData[c.id] = {
+        meta: { location: 'محطة التجارب - ناعور / الخرج', evaluator: 'د. أحمد شاهين', sowingDate: '2026-08-15', transplantingDate: '2026-09-16' },
+        items: [v1, v2, div2, v3],
+        selectedItemId: v1.id,
+        zones: [z1, z2],
+        activeZoneId: z1.id
+      };
+    } else {
+      const v = createEmptyVariety(`${c.en.split(' ')[0]} Trial 01`, 'Harvest Seeds', 'R1 - P1', 20, false);
+      const z1 = defaultZoneForCrop(c, 1, [v.id]);
+      cropsData[c.id] = {
+        meta: { location: 'محطة التجارب - ناعور / الخرج', evaluator: 'د. أحمد شاهين', sowingDate: '2026-09-01', transplantingDate: c.nurseryDays > 0 ? addDaysISO('2026-09-01', c.nurseryDays) : '2026-09-01' },
+        items: [v],
+        selectedItemId: v.id,
+        zones: [z1],
+        activeZoneId: z1.id
+      };
+    }
+  });
+
+  return {
+    version: 'V10',
+    activeCropId: 'indeterminate_tomato',
+    activeTab: 'eval',
+    customOptions: {},
+    fieldDayTarget: '2027-04-01',
+    fieldDayNotes: '',
+    fieldDaySchedule,
+    crops: cropsData
+  };
+}
+
+let STATE = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createInitialState();
+    const parsed = JSON.parse(raw);
+    const fresh = createInitialState();
+    // Ensure all 18 crops exist
+    CROPS.forEach(c => {
+      if (!parsed.crops || !parsed.crops[c.id]) {
+        parsed.crops = parsed.crops || {};
+        parsed.crops[c.id] = fresh.crops[c.id];
+      }
+      if (!parsed.fieldDaySchedule || !parsed.fieldDaySchedule[c.id]) {
+        parsed.fieldDaySchedule = parsed.fieldDaySchedule || {};
+        parsed.fieldDaySchedule[c.id] = fresh.fieldDaySchedule[c.id];
+      }
+    });
+    if (typeof parsed.fieldDayNotes !== 'string') parsed.fieldDayNotes = '';
+    if (!parsed.customOptions) parsed.customOptions = {};
+    return parsed;
+  } catch (err) {
+    return createInitialState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+  } catch (e) {
+    showToast('تنبيه: مساحة التخزين ممتلئة، يفضل تصدير نسخة احتياطية');
+  }
+}
+
+function getActiveCropState() {
+  return STATE.crops[STATE.activeCropId];
+}
+
+function getVarietiesOnly(cropId) {
+  const cs = STATE.crops[cropId || STATE.activeCropId];
+  return (cs.items || []).filter(it => !it.isDivider);
+}
+
+function getSelectedItem() {
+  const cs = getActiveCropState();
+  let item = cs.items.find(it => it.id === cs.selectedItemId);
+  if (!item && cs.items.length) {
+    item = cs.items[0];
+    cs.selectedItemId = item.id;
+  }
+  return item;
+}
+
+// ============================================================
+// 6. CALCULATIONS (SCORE, YIELD, DECISION)
+// ============================================================
+function computeVarietyScore(v) {
+  if (!v || v.isDivider) return 0;
+  const vals = Object.values(v.ratings || {}).map(Number).filter(n => n >= 1 && n <= 5);
+  (v.customCriteria || []).forEach(cc => {
+    const n = Number(cc.score);
+    if (n >= 1 && n <= 5) vals.push(n);
+  });
+  if (!vals.length) return 0;
+  return vals.reduce((a, b) => a + b, 0) / vals.length;
+}
+
+function computeProductionStats(v) {
+  if (!v || v.isDivider) return { initial: 0, dead: 0, live: 0, totalKg: 0, mktKg: 0, cullKg: 0, avgPerPlant: 0 };
+  const initial = Math.max(0, Number(v.initialPlants) || 0);
+  const dead = (v.deadPlants || []).reduce((s, d) => s + (Number(d.count) || 0), 0);
+  const live = Math.max(0, initial - dead);
+  const totalKg = (v.harvests || []).reduce((s, h) => s + (Number(h.total) || 0), 0);
+  const mktKg = (v.harvests || []).reduce((s, h) => s + (Number(h.marketable) || 0), 0);
+  const cullKg = (v.harvests || []).reduce((s, h) => s + (Number(h.cull) || 0), 0);
+  const avgPerPlant = live > 0 ? mktKg / live : 0;
+  return { initial, dead, live, totalKg, mktKg, cullKg, avgPerPlant };
+}
+
+function getDecisionInfo(v) {
+  const score = computeVarietyScore(v);
+  const manual = v.manualDecision || 'auto';
+  let key = manual;
+  if (manual === 'auto') {
+    if (score >= 4.2) key = 'recommended';
+    else if (score >= 3.4) key = 'promising';
+    else if (score > 0) key = 'rejected';
+    else key = 'pending';
+  }
+  const map = {
+    recommended: { ar: 'اعتماد تجاري (Recommended)', en: 'Recommended', cls: 'b-rec' },
+    promising: { ar: 'مبشر - إعادة تجربة (Promising)', en: 'Promising / Retrial', cls: 'b-pro' },
+    retrial: { ar: 'إعادة تجربة (Retrial)', en: 'Retrial', cls: 'b-pro' },
+    rejected: { ar: 'مرفوض (Rejected)', en: 'Rejected', cls: 'b-rej' },
+    pending: { ar: 'قيد التقييم (Pending)', en: 'Pending', cls: 'b-pro' }
+  };
+  return { key, score, ...(map[key] || map.pending) };
+}
+
+// ============================================================
+// 7. NAVIGATION & ITEM MANAGEMENT (V10)
+// ============================================================
+function switchTab(tab) {
+  STATE.activeTab = tab;
+  saveState();
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  renderApp();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openCropModal() {
+  const grid = document.getElementById('cropModalGrid');
+  grid.innerHTML = CROPS.map(c => {
+    const cnt = getVarietiesOnly(c.id).length;
+    const active = c.id === STATE.activeCropId ? 'active' : '';
+    return `
+      <button class="crop-picker-card ${active}" onclick="selectCrop('${c.id}')">
+        <span class="cp-icon">${CROP_SVGS[c.id]}</span>
+        <div style="min-width:0;flex:1;">
+          <div class="cp-ar">${c.ar}</div>
+          <div class="cp-en">${c.en}</div>
+          <div class="cp-cnt">${cnt} أصناف مسجلة</div>
+        </div>
+      </button>`;
+  }).join('');
+  document.getElementById('cropModal').classList.add('open');
+}
+
+function closeCropModal() {
+  document.getElementById('cropModal').classList.remove('open');
+}
+
+function selectCrop(cropId) {
+  STATE.activeCropId = cropId;
+  saveState();
+  closeCropModal();
+  renderApp();
+  showToast('تم التبديل إلى: ' + getCropDef(cropId).ar);
+}
+
+function stepItem(delta) {
+  const cs = getActiveCropState();
+  const idx = cs.items.findIndex(it => it.id === cs.selectedItemId);
+  const nextIdx = idx + delta;
+  if (nextIdx >= 0 && nextIdx < cs.items.length) {
+    cs.selectedItemId = cs.items[nextIdx].id;
+    saveState();
+    renderApp();
+  }
+}
+
+function selectItemById(id) {
+  const cs = getActiveCropState();
+  cs.selectedItemId = id;
+  saveState();
+  renderApp();
+}
+
+function addNewVariety() {
+  const name = prompt('أدخل اسم / كود الصنف الجديد:', '');
+  if (name === null) return;
+  const cleanName = toEnDigits(name.trim()) || ('صنف #' + (getVarietiesOnly().length + 1));
+  const company = prompt('الشركة المنتجة (اختياري):', 'Harvest Seeds') || '';
+  const cs = getActiveCropState();
+  const v = createEmptyVariety(cleanName, company, `R1 - P${getVarietiesOnly().length + 1}`, 25, false);
+  const idx = cs.items.findIndex(it => it.id === cs.selectedItemId);
+  if (idx >= 0) cs.items.splice(idx + 1, 0, v);
+  else cs.items.push(v);
+  cs.selectedItemId = v.id;
+  saveState();
+  renderApp();
+  showToast('تمت إضافة الصنف: ' + cleanName);
+}
+
+function addHouseDividerPrompt() {
+  const existingDividers = getActiveCropState().items.filter(i => i.isDivider).length;
+  const defaultName = `البيت ${existingDividers + 2}`;
+  const title = prompt('أدخل عنوان صفحة البيت الفارغة (مثال: البيت الثاني، البيت الثالث):', defaultName);
+  if (title === null || !title.trim()) return;
+  const posChoice = confirm('اضغط «موافق (OK)» لإدراج صفحة البيت (بعد) الصنف الحالي.\nاضغط «إلغاء (Cancel)» لإدراجها (قبل) الصنف الحالي.');
+  const cs = getActiveCropState();
+  const divItem = createDividerItem(toEnDigits(title.trim()), '');
+  const idx = cs.items.findIndex(it => it.id === cs.selectedItemId);
+  if (idx < 0) cs.items.push(divItem);
+  else if (posChoice) cs.items.splice(idx + 1, 0, divItem);
+  else cs.items.splice(idx, 0, divItem);
+  cs.selectedItemId = divItem.id;
+  saveState();
+  renderApp();
+  showToast('تمت إضافة صفحة فاصل: ' + divItem.name);
+}
+
+function deleteCurrentItem() {
+  const cs = getActiveCropState();
+  const item = getSelectedItem();
+  if (!item) return;
+  if (!item.isDivider && getVarietiesOnly().length <= 1) {
+    showToast('يجب بقاء صنف واحد على الأقل في المحصول');
+    return;
+  }
+  const msg = item.isDivider
+    ? `هل تريد حذف صفحة الفاصل "${item.name}"؟`
+    : `هل تريد حذف الصنف "${item.name}" وجميع تقييماته وإنتاجه؟`;
+  if (!confirm(msg)) return;
+  const idx = cs.items.findIndex(i => i.id === item.id);
+  cs.items.splice(idx, 1);
+  cs.selectedItemId = cs.items[Math.max(0, idx - 1)]?.id || cs.items[0]?.id || null;
+  saveState();
+  renderApp();
+  showToast('تم الحذف بنجاح');
+}
+
+// Shared V10 Nav Bar: Next Far Right (⬅ التالي), Dropdown Center, Prev Far Left (السابق ➡)
+function renderV10NavBar() {
+  const cs = getActiveCropState();
+  const items = cs.items;
+  const curIdx = items.findIndex(i => i.id === cs.selectedItemId);
+  const hasPrev = curIdx > 0;
+  const hasNext = curIdx >= 0 && curIdx < items.length - 1;
+
+  // Compute human counter
+  const curItem = items[curIdx];
+  const varList = getVarietiesOnly();
+  let counterText = `${curIdx + 1} / ${items.length}`;
+  if (curItem && !curItem.isDivider) {
+    const vPos = varList.findIndex(v => v.id === curItem.id) + 1;
+    counterText = `صنف ${vPos} / ${varList.length}`;
+  } else if (curItem && curItem.isDivider) {
+    counterText = `📄 فاصل بيت (${curIdx + 1} / ${items.length})`;
+  }
+
+  const opts = items.map((it, idx) => {
+    const sel = it.id === cs.selectedItemId ? 'selected' : '';
+    if (it.isDivider) {
+      return `<option value="${it.id}" ${sel}>━━ 📄 ${escHtml(it.name)} ━━</option>`;
+    }
+    const vNum = items.slice(0, idx + 1).filter(x => !x.isDivider).length;
+    const ctrl = it.isControl ? ' ★' : '';
+    return `<option value="${it.id}" ${sel}>${vNum}. ${escHtml(it.name)}${ctrl}</option>`;
+  }).join('');
+
+  return `
+    <div class="v10-nav-bar no-print">
+      <button class="nav-btn-next" onclick="stepItem(1)" ${!hasNext ? 'disabled' : ''}>⬅ التالي</button>
+      <div class="nav-center">
+        <select class="field-select" style="padding:8px 10px;font-size:13.5px;background:#fff;" onchange="selectItemById(this.value)">
+          ${opts}
+        </select>
+        <div class="nav-counter">${counterText}</div>
+      </div>
+      <button class="nav-btn-prev" onclick="stepItem(-1)" ${!hasPrev ? 'disabled' : ''}>السابق ➡</button>
+    </div>`;
+}
+
+function renderHouseDividerCard(item) {
+  const cs = getActiveCropState();
+  const idx = cs.items.findIndex(i => i.id === item.id);
+  const hasNext = idx < cs.items.length - 1;
+  const hasPrev = idx > 0;
+  const nextName = hasNext ? cs.items[idx + 1].name : '';
+
+  return `
+    <div class="house-divider-page">
+      <div class="house-divider-icon">🏠</div>
+      <div class="house-divider-badge">صفحة فاصل انتقال بين البيوت / المناطق</div>
+      <input class="house-divider-title-input" value="${escHtml(item.name)}" placeholder="اسم أو رقم البيت..." onchange="updateDividerField('name', this.value)" />
+      <input class="house-divider-note-input" value="${escHtml(item.houseNote || '')}" placeholder="ملاحظة اختيارية عن البيت أو الموقع..." onchange="updateDividerField('houseNote', this.value)" />
+      <div class="house-divider-actions">
+        <button class="btn btn-emerald" onclick="stepItem(1)" ${!hasNext ? 'disabled' : ''}>
+          ⬅ التالي (إكمال التقييم${nextName ? ': ' + escHtml(nextName) : ''})
+        </button>
+        <button class="btn btn-outline" onclick="stepItem(-1)" ${!hasPrev ? 'disabled' : ''}>السابق ➡</button>
+        <button class="btn btn-danger-outline btn-sm" onclick="deleteCurrentItem()">🗑 حذف صفحة الفاصل</button>
+      </div>
+    </div>`;
+}
+
+function updateDividerField(field, val) {
+  const item = getSelectedItem();
+  if (!item || !item.isDivider) return;
+  item[field] = toEnDigits(val);
+  saveState();
+  renderApp();
+}
+
+// ============================================================
+// 8. TAB 1: EVALUATION FORM
+// ============================================================
+function renderEvalTab() {
+  const cropDef = getCropDef(STATE.activeCropId);
+  const cs = getActiveCropState();
+  const item = getSelectedItem();
+  const varCount = getVarietiesOnly().length;
+  const das = diffDays(cs.meta.sowingDate);
+  const dat = diffDays(cs.meta.transplantingDate);
+
+  let html = `
+    <div class="card">
+      <div class="field-label" style="margin-bottom:8px;">المحصول النشط (اضغط للتبديل بين المحاصيل الـ 18)</div>
+      <div class="active-crop-box">
+        <div class="active-crop-info">
+          <div class="active-crop-icon-wrap">${CROP_SVGS[cropDef.id]}</div>
+          <div class="active-crop-names">
+            <div class="active-crop-ar">${cropDef.ar}</div>
+            <div class="active-crop-en">(${cropDef.en})</div>
+            <div class="active-crop-count">${varCount} أصناف مسجلة في هذا المحصول</div>
+          </div>
+        </div>
+        <button class="btn-change-crop no-print" onclick="openCropModal()">⊞ تغيير المحصول</button>
+      </div>
+
+      <div class="actions-grid-3 no-print">
+        <button class="btn btn-emerald" onclick="document.getElementById('excelImportInput').click()">📥 استيراد Excel / CSV</button>
+        <button class="btn btn-gold" onclick="addNewVariety()">⊕ صنف جديد</button>
+        <button class="btn btn-divider" onclick="addHouseDividerPrompt()">📄 + صفحة بيت (فاصل)</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">الموقع / المحطة (Location)</label>
+        <input class="field-input" value="${escHtml(cs.meta.location)}" onchange="updateCropMeta('location', this.value)" />
+      </div>
+      <div class="field-group">
+        <label class="field-label">المقيّم (Evaluator)</label>
+        <input class="field-input" value="${escHtml(cs.meta.evaluator)}" onchange="updateCropMeta('evaluator', this.value)" />
+      </div>
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label">تاريخ التشتيل (Sowing)</label>
+          <input type="date" class="field-input" value="${escHtml(cs.meta.sowingDate)}" onchange="updateCropMeta('sowingDate', this.value)" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">تاريخ الشتل (Transplanting)</label>
+          <input type="date" class="field-input" value="${escHtml(cs.meta.transplantingDate)}" onchange="updateCropMeta('transplantingDate', this.value)" />
+        </div>
+      </div>
+      <div class="age-banner">
+        <span class="age-label">عمر المحصول (DAS / DAT)</span>
+        <span class="age-val">DAS ${das !== null ? das : '-'} | DAT ${dat !== null ? dat : '-'}</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">📋 الصنف قيد التقييم</h3>
+        ${item && !item.isDivider ? `<button class="btn btn-danger-outline btn-sm no-print" onclick="deleteCurrentItem()">🗑 حذف</button>` : ''}
+      </div>
+      ${renderV10NavBar()}
+  `;
+
+  if (!item) {
+    html += `<p style="text-align:center;color:var(--text-muted);">لا توجد أصناف بعد.</p></div>`;
+    return html;
+  }
+
+  // If current item is a House Divider Page -> ONLY show divider page!
+  if (item.isDivider) {
+    html += renderHouseDividerCard(item) + `</div>`;
+    return html;
+  }
+
+  // Normal Variety Basic Info
+  html += `
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label">اسم / كود الصنف</label>
+          <input class="field-input" value="${escHtml(item.name)}" onchange="updateVarProp('name', this.value)" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">الشركة المنتجة</label>
+          <input class="field-input" value="${escHtml(item.company)}" onchange="updateVarProp('company', this.value)" />
+        </div>
+      </div>
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label">موقع الخط / القطاع (Row/Plot)</label>
+          <input class="field-input" value="${escHtml(item.plot)}" onchange="updateVarProp('plot', this.value)" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">عدد النباتات المزروعة</label>
+          <input type="number" min="0" class="field-input" value="${escHtml(item.initialPlants)}" onchange="updateVarProp('initialPlants', Number(toEnDigits(this.value))||0)" />
+        </div>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin-top:6px;cursor:pointer;">
+        <input type="checkbox" ${item.isControl ? 'checked' : ''} onchange="updateVarProp('isControl', this.checked)" style="width:18px;height:18px;accent-color:var(--emerald-900);" />
+        <span>شاهد مقارنة (Control)</span>
+      </label>
+    </div>
+  `;
+
+  // Crop-Specific Separated Sections
+  cropDef.sections.forEach(sec => {
+    html += `<div class="card"><div class="card-header"><h3 class="card-title">🌿 ${sec.title}</h3></div>`;
+    sec.fields.forEach(f => {
+      if (f.type === 'rate') {
+        const scale = SCALES[f.scale] || SCALES.standard;
+        const curVal = Number(item.ratings[f.k]) || 0;
+        html += `
+          <div class="rating-trait-block">
+            <div class="field-label">
+              <span>${f.label}</span>
+              <span style="color:var(--emerald-700);font-weight:800;">${curVal ? curVal + ' / 5' : '—'}</span>
+            </div>
+            <div class="rating-buttons-row">
+              ${scale.map(s => `
+                <button type="button" class="rate-btn ${curVal === s.v ? 'active-' + s.v : ''}" onclick="setRating('${f.k}', ${s.v})">
+                  <span class="r-num">${s.v}</span>
+                  <span class="r-lbl">${s.l}</span>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      } else if (f.type === 'select') {
+        const optKey = `${cropDef.id}__${f.k}`;
+        const allOpts = [...f.options, ...(STATE.customOptions[optKey] || [])];
+        const curVal = item.fields[f.k] || '';
+        html += `
+          <div class="field-group">
+            <label class="field-label">${f.label}</label>
+            <div class="select-with-add">
+              <select class="field-select" onchange="setVarField('${f.k}', this.value)">
+                <option value="">-- اختر --</option>
+                ${allOpts.map(o => `<option value="${escHtml(o)}" ${curVal === o ? 'selected' : ''}>${escHtml(o)}</option>`).join('')}
+              </select>
+              <button type="button" class="btn-add-opt no-print" onclick="addCustomOption('${optKey}', '${f.k}')">+ خيار</button>
+            </div>
+          </div>`;
+      } else {
+        const curVal = item.fields[f.k] || '';
+        html += `
+          <div class="field-group">
+            <label class="field-label"><span>${f.label}</span>${f.unit ? `<span class="section-subtitle">${f.unit}</span>` : ''}</label>
+            <input type="text" inputmode="decimal" class="field-input" value="${escHtml(curVal)}" placeholder="${f.unit || ''}" onchange="setVarField('${f.k}', toEnDigits(this.value))" />
+          </div>`;
+      }
+    });
+    html += `</div>`;
+  });
+
+  // Custom Criteria Card
+  html += `
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">✨ معايير إضافية مخصصة</h3>
+        <button class="btn btn-gold btn-sm no-print" onclick="addCustomCriterion()">+ إضافة معيار</button>
+      </div>
+      ${(item.customCriteria || []).length === 0 ? `<div class="section-subtitle">يمكنك إضافة أي صفة خاصة بهذه التجربة وتقييمها من 1 إلى 5.</div>` :
+        item.customCriteria.map((cc, idx) => `
+          <div class="rating-trait-block">
+            <div class="field-label">
+              <span>${escHtml(cc.name)}</span>
+              <button class="btn-x-red no-print" onclick="deleteCustomCriterion(${idx})">×</button>
+            </div>
+            <div class="rating-buttons-row">
+              ${SCALES.standard.map(s => `
+                <button type="button" class="rate-btn ${Number(cc.score) === s.v ? 'active-' + s.v : ''}" onclick="setCustomCriterionScore(${idx}, ${s.v})">
+                  <span class="r-num">${s.v}</span>
+                  <span class="r-lbl">${s.l}</span>
+                </button>`).join('')}
+            </div>
+          </div>`).join('')}
+    </div>
+  `;
+
+  // Field Photos Card
+  html += `
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">📷 الصور الحقلية للصنف</h3>
+        <button class="btn btn-emerald btn-sm no-print" onclick="document.getElementById('photoUploadInput').click()">+ التقاط / رفع صورة</button>
+      </div>
+      ${(item.photos || []).length === 0 ? `<div class="section-subtitle">لا توجد صور مرفقة لهذا الصنف بعد (تُحفظ مضغوطة للعمل دون إنترنت).</div>` :
+        `<div class="photo-grid">${item.photos.map((src, i) => `
+          <div class="photo-thumb-wrap">
+            <img src="${src}" alt="Field photo ${i+1}" />
+            <button class="photo-del-btn no-print" onclick="deletePhoto(${i})">×</button>
+          </div>`).join('')}</div>`}
+    </div>
+  `;
+
+  // Categorized Notes Card
+  html += `
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">📝 الملاحظات الحقلية المصنفة</h3></div>
+      <div class="no-print">
+        <div class="field-row-2" style="margin-bottom:8px;">
+          <select id="newNoteCat" class="field-select">
+            <option value="إثمار / عقد">إثمار / عقد</option>
+            <option value="جودة ثمار">جودة ثمار</option>
+            <option value="نمو خضري">نمو خضري</option>
+            <option value="أمراض / عيوب">أمراض / عيوب</option>
+            <option value="عام">عام</option>
+          </select>
+          <button class="btn btn-gold" onclick="addVarietyNote()">+ إضافة ملاحظة</button>
+        </div>
+        <textarea id="newNoteText" class="field-textarea" rows="2" placeholder="اكتب ملاحظتك الحقلية هنا..."></textarea>
+      </div>
+      ${(item.notes || []).map(n => `
+        <div class="note-item">
+          <div>
+            <div><span class="note-tag">${escHtml(n.category)}</span><span class="note-date">${escHtml(n.date)}</span></div>
+            <div style="margin-top:4px;font-size:13.5px;font-weight:600;">${escHtml(n.text)}</div>
+          </div>
+          <button class="btn-x-red no-print" onclick="deleteVarietyNote('${n.id}')">×</button>
+        </div>`).join('')}
+    </div>
+  `;
+
+  // Final Score Summary Card
+  const dec = getDecisionInfo(item);
+  html += `
+    <div class="score-summary-card">
+      <div class="score-top-row">
+        <div>
+          <div style="font-size:12.5px;opacity:0.85;font-weight:700;">المتوسط العام التلقائي للصنف</div>
+          <div class="score-decision-text">${dec.ar}</div>
+        </div>
+        <div class="score-badge-gold">
+          <span class="big">${dec.score.toFixed(1)}</span>
+          <span class="small">من 5.0</span>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" style="color:rgba(255,255,255,0.85);">القرار النهائي</label>
+        <select class="field-select" style="background:#fff;" onchange="updateVarProp('manualDecision', this.value)">
+          <option value="auto" ${item.manualDecision==='auto'?'selected':''}>تلقائي حسب الدرجة</option>
+          <option value="recommended" ${item.manualDecision==='recommended'?'selected':''}>اعتماد تجاري (Recommended)</option>
+          <option value="promising" ${item.manualDecision==='promising'?'selected':''}>مبشر - إعادة تجربة (Promising)</option>
+          <option value="retrial" ${item.manualDecision==='retrial'?'selected':''}>إعادة تجربة (Retrial)</option>
+          <option value="rejected" ${item.manualDecision==='rejected'?'selected':''}>مرفوض (Rejected)</option>
+        </select>
+      </div>
+    </div>
+  `;
+
+  return html;
+}
+
+function updateCropMeta(k, v) {
+  getActiveCropState().meta[k] = toEnDigits(v);
+  saveState();
+  renderApp();
+}
+
+function updateVarProp(k, v) {
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  item[k] = typeof v === 'string' ? toEnDigits(v) : v;
+  saveState();
+  renderApp();
+}
+
+function setRating(k, v) {
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  item.ratings[k] = (item.ratings[k] === v) ? 0 : v;
+  saveState();
+  renderApp();
+}
+
+function setVarField(k, v) {
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  item.fields[k] = toEnDigits(v);
+  saveState();
+}
+
+function addCustomOption(optKey, fieldKey) {
+  const val = prompt('أدخل الخيار الجديد لإضافته للقائمة:');
+  if (!val || !val.trim()) return;
+  const clean = toEnDigits(val.trim());
+  STATE.customOptions[optKey] = STATE.customOptions[optKey] || [];
+  if (!STATE.customOptions[optKey].includes(clean)) STATE.customOptions[optKey].push(clean);
+  const item = getSelectedItem();
+  if (item && !item.isDivider) item.fields[fieldKey] = clean;
+  saveState();
+  renderApp();
+  showToast('تمت إضافة الخيار: ' + clean);
+}
+
+function addCustomCriterion() {
+  const name = prompt('اسم المعيار الإضافي المخصص:');
+  if (!name || !name.trim()) return;
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  item.customCriteria.push({ name: toEnDigits(name.trim()), score: 0 });
+  saveState();
+  renderApp();
+}
+
+function setCustomCriterionScore(idx, val) {
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  item.customCriteria[idx].score = val;
+  saveState();
+  renderApp();
+}
+
+function deleteCustomCriterion(idx) {
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  item.customCriteria.splice(idx, 1);
+  saveState();
+  renderApp();
+}
+
+function handlePhotoUpload(e) {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 720;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      const dataUrl = c.toDataURL('image/jpeg', 0.72);
+      const item = getSelectedItem();
+      if (item && !item.isDivider) {
+        item.photos.push(dataUrl);
+        saveState();
+        renderApp();
+        showToast('تم حفظ الصورة الحقلية');
+      }
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function deletePhoto(idx) {
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  item.photos.splice(idx, 1);
+  saveState();
+  renderApp();
+}
+
+function addVarietyNote() {
+  const cat = document.getElementById('newNoteCat').value;
+  const txtEl = document.getElementById('newNoteText');
+  const text = toEnDigits(txtEl.value.trim());
+  if (!text) return showToast('اكتب نص الملاحظة أولاً');
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  item.notes.unshift({ id: 'n_' + Date.now(), category: cat, date: nowTimestamp(), text });
+  saveState();
+  renderApp();
+  showToast('تمت إضافة الملاحظة');
+}
+
+function deleteVarietyNote(id) {
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  item.notes = item.notes.filter(n => n.id !== id);
+  saveState();
+  renderApp();
+}
+
+// ============================================================
+// 9. TAB 2: COMPARISONS + PURE CANVAS BAR CHART
+// ============================================================
+function renderCompareTab() {
+  const cropDef = getCropDef(STATE.activeCropId);
+  const vars = getVarietiesOnly().map(v => ({
+    v,
+    score: computeVarietyScore(v),
+    prod: computeProductionStats(v),
+    dec: getDecisionInfo(v)
+  })).sort((a, b) => b.score - a.score);
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">📊 ترتيب ومقارنة أصناف (${cropDef.ar})</h3>
+        <span class="section-subtitle">${vars.length} أصناف</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الصنف / الشركة</th>
+              <th>النباتات (حي/أصل)</th>
+              <th>إنتاج النبات (كجم)</th>
+              <th>التقييم / 5</th>
+              <th>القرار</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${vars.map((row, idx) => `
+              <tr style="cursor:pointer;" onclick="jumpToVariety('${row.v.id}')">
+                <td style="font-weight:900;color:var(--emerald-900);">#${idx + 1}</td>
+                <td style="text-align:right;">
+                  <div style="font-weight:800;color:var(--emerald-900);">${escHtml(row.v.name)} ${row.v.isControl ? '★' : ''}</div>
+                  <div style="font-size:11px;color:var(--text-muted);">${escHtml(row.v.company || '-')}</div>
+                </td>
+                <td>${row.prod.live} / ${row.prod.initial}</td>
+                <td style="font-weight:800;color:#0f5132;">${row.prod.avgPerPlant.toFixed(2)}</td>
+                <td style="font-weight:900;font-size:14px;color:var(--gold-600);">${row.score.toFixed(2)}</td>
+                <td><span class="badge-status ${row.dec.cls}">${row.dec.en}</span></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">📈 الرسم البياني المقارن</h3></div>
+      <div style="display:flex;justify-content:center;gap:16px;font-size:12px;font-weight:700;margin-bottom:8px;">
+        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:14px;height:10px;background:#0f2e22;border-radius:3px;display:inline-block;"></span>التقييم العام (من 5)</span>
+        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:14px;height:10px;background:#c5a030;border-radius:3px;display:inline-block;"></span>متوسط إنتاج النبات (كجم)</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <canvas id="compareCanvas" width="640" height="270" style="width:100%;max-width:640px;display:block;margin:0 auto;"></canvas>
+      </div>
+    </div>
+  `;
+}
+
+function drawCompareChart() {
+  const canvas = document.getElementById('compareCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const vars = getVarietiesOnly().map(v => ({
+    name: v.name,
+    score: computeVarietyScore(v),
+    yieldKg: computeProductionStats(v).avgPerPlant
+  }));
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  if (!vars.length) return;
+
+  const padL = 44, padR = 16, padT = 18, padB = 46;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const maxVal = Math.max(5, ...vars.map(v => Math.ceil(v.yieldKg)));
+
+  // Grid lines
+  ctx.strokeStyle = '#e5ece8';
+  ctx.fillStyle = '#5a6d65';
+  ctx.font = 'bold 11px sans-serif';
+  ctx.textAlign = 'right';
+  const steps = 5;
+  for (let i = 0; i <= steps; i++) {
+    const val = (maxVal / steps) * i;
+    const y = padT + chartH - (chartH * i / steps);
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(W - padR, y);
+    ctx.stroke();
+    ctx.fillText(val.toFixed(1), padL - 6, y + 4);
+  }
+
+  const groupW = chartW / vars.length;
+  const barW = Math.min(34, groupW * 0.34);
+
+  vars.forEach((v, idx) => {
+    const cx = padL + groupW * idx + groupW / 2;
+    const hScore = (v.score / maxVal) * chartH;
+    const hYield = (v.yieldKg / maxVal) * chartH;
+
+    // Score bar (dark emerald)
+    ctx.fillStyle = '#144331';
+    roundTopRect(ctx, cx - barW - 3, padT + chartH - hScore, barW, hScore, 6);
+
+    // Yield bar (gold)
+    ctx.fillStyle = '#c8a238';
+    roundTopRect(ctx, cx + 3, padT + chartH - hYield, barW, hYield, 6);
+
+    // Label
+    ctx.fillStyle = '#15261f';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    const shortName = v.name.length > 16 ? v.name.slice(0, 15) + '…' : v.name;
+    ctx.fillText(shortName, cx, H - 18);
+  });
+}
+
+function roundTopRect(ctx, x, y, w, h, r) {
+  if (h <= 0) return;
+  const rr = Math.min(r, h, w / 2);
+  ctx.beginPath();
+  ctx.moveTo(x, y + h);
+  ctx.lineTo(x, y + rr);
+  ctx.quadraticCurveTo(x, y, x + rr, y);
+  ctx.lineTo(x + w - rr, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+  ctx.lineTo(x + w, y + h);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function jumpToVariety(varId) {
+  const cs = getActiveCropState();
+  cs.selectedItemId = varId;
+  STATE.activeTab = 'eval';
+  saveState();
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'eval'));
+  renderApp();
+}
+
+// ============================================================
+// 10. TAB 3: PRODUCTION, HARVESTS & MORTALITY (SCREENSHOT EXACT)
+// ============================================================
+function renderProductionTab() {
+  const cropDef = getCropDef(STATE.activeCropId);
+  const item = getSelectedItem();
+
+  let html = `
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">⚖️ الإنتاج والقطفات وتتبع النباتات الميتة</h3>
+        <span class="badge-status b-rec">${cropDef.ar}</span>
+      </div>
+      ${renderV10NavBar()}
+  `;
+
+  if (!item) return html + `</div>`;
+  if (item.isDivider) return html + renderHouseDividerCard(item) + `</div>`;
+
+  const st = computeProductionStats(item);
+
+  html += `
+      <div class="field-group">
+        <label class="field-label">عدد النباتات المزروعة أصلاً</label>
+        <input type="number" min="0" class="field-input" value="${st.initial}" onchange="updateVarProp('initialPlants', Number(toEnDigits(this.value))||0)" />
+      </div>
+
+      <div class="kpi-grid-2">
+        <div class="kpi-card">
+          <div class="kpi-label">النباتات الحية الفعلية</div>
+          <div class="kpi-val">${st.live}</div>
+          <div class="kpi-sub">الميتة: ${st.dead} من ${st.initial}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">الإنتاج التسويقي / الكلي</div>
+          <div class="kpi-val" style="font-size:17px;">${st.mktKg.toFixed(2)} / ${st.totalKg.toFixed(2)} كجم</div>
+          <div class="kpi-sub">الفرز: ${st.cullKg.toFixed(2)} كجم • ${st.avgPerPlant.toFixed(2)} كجم/نبات</div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid #edf2ef;padding-top:12px;margin-top:8px;">
+        <div class="field-label" style="color:var(--emerald-900);font-size:14px;margin-bottom:8px;">🧺 تسجيل قطفة جديدة</div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label">تاريخ القطفة</label>
+            <input type="date" id="harvDate" class="field-input" value="${todayISO()}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">الوزن الكلي (كجم)</label>
+            <input type="text" inputmode="decimal" id="harvTotal" class="field-input" placeholder="0.00" oninput="syncHarvestAutoCull()" />
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label">التسويقي (كجم)</label>
+            <input type="text" inputmode="decimal" id="harvMkt" class="field-input" placeholder="0.00" oninput="syncHarvestAutoCull()" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">الفرز (كجم)</label>
+            <input type="text" inputmode="decimal" id="harvCull" class="field-input" placeholder="0.00" />
+          </div>
+        </div>
+        <button class="btn btn-emerald" style="width:100%;margin-top:4px;" onclick="addHarvestRecord()">+ تسجيل قطفة</button>
+      </div>
+
+      <div style="margin-top:12px;">
+        ${(item.harvests || []).length === 0 ? `<div class="section-subtitle" style="text-align:center;padding:10px;">لا توجد قطفات مسجلة بعد.</div>` :
+          item.harvests.map((h, i) => `
+            <div class="harvest-row-card">
+              <div>
+                <div class="harvest-row-title">قطفة #${i + 1} (${formatDMY(h.date)})</div>
+                <div class="harvest-row-meta">كلي: ${Number(h.total).toFixed(2)} | تسويقي: ${Number(h.marketable).toFixed(2)} | فرز: ${Number(h.cull).toFixed(2)} كجم</div>
+              </div>
+              <button class="btn-x-red no-print" onclick="deleteHarvestRecord('${h.id}')">×</button>
+            </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="mortality-card">
+      <h3 class="mortality-title">⚠️ سجل النباتات الميتة / المستبعدة</h3>
+      <div class="field-group">
+        <input type="date" id="deadDate" class="field-input" value="${todayISO()}" />
+      </div>
+      <div class="field-group">
+        <input type="number" min="1" id="deadCount" class="field-input" placeholder="العدد" />
+      </div>
+      <div class="field-group">
+        <input type="text" id="deadReason" class="field-input" placeholder="السبب (ذبول/فيروس...)" />
+      </div>
+      <button class="btn btn-danger" style="width:100%;" onclick="addDeadPlantRecord()">+ تسجيل نباتات ميتة</button>
+
+      ${(item.deadPlants || []).map(d => `
+        <div class="mortality-log-row">
+          <span style="direction:ltr;color:var(--text-main);">${escHtml(d.date)}</span>
+          <span style="color:var(--text-muted);flex:1;text-align:center;">${escHtml(d.reason || 'غير محدد')}</span>
+          <span style="color:var(--red-700);display:inline-flex;align-items:center;gap:4px;">
+            ${d.count} نبات
+            <button class="btn-x-red no-print" style="padding:0 4px;" onclick="deleteDeadPlantRecord('${d.id}')">×</button>
+          </span>
+        </div>`).join('')}
+    </div>
+  `;
+
+  return html;
+}
+
+function syncHarvestAutoCull() {
+  const t = parseFloat(toEnDigits(document.getElementById('harvTotal')?.value)) || 0;
+  const m = parseFloat(toEnDigits(document.getElementById('harvMkt')?.value)) || 0;
+  const cullEl = document.getElementById('harvCull');
+  if (cullEl && t >= m && m > 0) cullEl.value = (t - m).toFixed(2);
+}
+
+function addHarvestRecord() {
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  const date = document.getElementById('harvDate').value || todayISO();
+  let total = parseFloat(toEnDigits(document.getElementById('harvTotal').value)) || 0;
+  let mkt = parseFloat(toEnDigits(document.getElementById('harvMkt').value)) || 0;
+  let cull = parseFloat(toEnDigits(document.getElementById('harvCull').value)) || 0;
+  if (total === 0 && (mkt > 0 || cull > 0)) total = mkt + cull;
+  if (mkt === 0 && total > 0 && cull >= 0) mkt = Math.max(0, total - cull);
+  if (total <= 0) return showToast('أدخل وزن القطفة أولاً');
+  item.harvests.push({ id: 'h_' + Date.now(), date, total, marketable: mkt, cull });
+  saveState();
+  renderApp();
+  showToast('تم تسجيل القطفة بنجاح');
+}
+
+function deleteHarvestRecord(id) {
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  item.harvests = item.harvests.filter(h => h.id !== id);
+  saveState();
+  renderApp();
+}
+
+function addDeadPlantRecord() {
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  const date = document.getElementById('deadDate').value || todayISO();
+  const count = parseInt(toEnDigits(document.getElementById('deadCount').value), 10) || 0;
+  const reason = toEnDigits(document.getElementById('deadReason').value.trim()) || 'سبب غير محدد';
+  if (count <= 0) return showToast('أدخل عدد النباتات الميتة');
+  item.deadPlants.push({ id: 'd_' + Date.now(), date, count, reason });
+  saveState();
+  renderApp();
+  showToast('تم تسجيل النباتات الميتة');
+}
+
+function deleteDeadPlantRecord(id) {
+  const item = getSelectedItem();
+  if (!item || item.isDivider) return;
+  item.deadPlants = item.deadPlants.filter(d => d.id !== id);
+  saveState();
+  renderApp();
+}
+
+// ============================================================
+// 11. TAB 4: AUTO COMMERCIAL DESCRIPTION (BILINGUAL)
+// ============================================================
+function generateCommercialDescription(cropDef, item) {
+  const cs = getActiveCropState();
+  const st = computeProductionStats(item);
+  const dec = getDecisionInfo(item);
+
+  const linesAr = [];
+  linesAr.push(`🌱 تقرير التقييم التجاري — ${item.name}`);
+  linesAr.push(`المحصول: ${cropDef.ar} (${cropDef.en})`);
+  linesAr.push(`الشركة المنتجة: ${item.company || '-'} | الموقع: ${cs.meta.location || '-'}`);
+  linesAr.push(`التقييم العام: ${dec.score.toFixed(2)} / 5.00 — القرار: ${dec.ar}`);
+  if (st.totalKg > 0) {
+    linesAr.push(`الإنتاجية: التسويقي ${st.mktKg.toFixed(2)} كجم من أصل ${st.totalKg.toFixed(2)} كجم (متوسط ${st.avgPerPlant.toFixed(2)} كجم / نبات حي من ${st.live} نبات).`);
+  }
+  linesAr.push('');
+  linesAr.push('📌 أبرز الصفات المقيّمة:');
+  cropDef.sections.forEach(sec => {
+    sec.fields.forEach(f => {
+      if (f.type === 'rate' && item.ratings[f.k]) {
+        const sc = SCALES[f.scale] || SCALES.standard;
+        const lbl = (sc.find(x => x.v === Number(item.ratings[f.k])) || {}).l || '';
+        linesAr.push(`• ${f.label}: ${item.ratings[f.k]}/5 (${lbl})`);
+      } else if (f.type !== 'rate' && item.fields[f.k]) {
+        linesAr.push(`• ${f.label}: ${item.fields[f.k]} ${f.unit || ''}`.trim());
+      }
+    });
+  });
+
+  if (item.notes && item.notes.length) {
+    linesAr.push('');
+    linesAr.push('📝 ملاحظات حقلية:');
+    item.notes.forEach(n => linesAr.push(`• [${n.category}] ${n.text}`));
+  }
+
+  linesAr.push('');
+  linesAr.push('────────────────────');
+  linesAr.push('English Summary:');
+  linesAr.push(`${item.name} (${cropDef.en}, ${item.company || 'N/A'}) achieved an overall field score of ${dec.score.toFixed(2)}/5.00${st.avgPerPlant > 0 ? ` with a marketable yield of ${st.avgPerPlant.toFixed(2)} kg/live plant (${st.live}/${st.initial} live plants)` : ''}. Final Recommendation: ${dec.ar}.`);
+
+  return toEnDigits(linesAr.join('\n'));
+}
+
+function renderDescTab() {
+  const cropDef = getCropDef(STATE.activeCropId);
+  const item = getSelectedItem();
+
+  let html = `
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">✨ الوصف التجاري التلقائي (عربي / English)</h3></div>
+      ${renderV10NavBar()}
+  `;
+
+  if (!item) return html + `</div>`;
+  if (item.isDivider) return html + renderHouseDividerCard(item) + `</div>`;
+
+  const descText = generateCommercialDescription(cropDef, item);
+  html += `
+      <textarea id="autoDescBox" class="field-textarea" rows="16" style="line-height:1.7;background:#fafcfb;">${escHtml(descText)}</textarea>
+      <div class="actions-grid-2" style="margin-top:12px;margin-bottom:0;">
+        <button class="btn btn-emerald" onclick="copyAutoDesc()">📋 نسخ للواتساب / الحافظة</button>
+        <button class="btn btn-gold" onclick="window.print()">🖨️ طباعة الوصف</button>
+      </div>
+    </div>`;
+  return html;
+}
+
+function copyAutoDesc() {
+  const el = document.getElementById('autoDescBox');
+  if (!el) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(el.value).then(() => showToast('تم نسخ الوصف التجاري بنجاح'));
+  } else {
+    el.select();
+    document.execCommand('copy');
+    showToast('تم نسخ الوصف التجاري بنجاح');
+  }
+}
+
+// ============================================================
+// 12. TAB 5: OFFLINE PURE-JS EXCEL (.XLSX) & CSV & JSON
+// ============================================================
+function renderExportTab() {
+  const cropDef = getCropDef(STATE.activeCropId);
+  return `
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">📥 تصدير واستيراد Excel (.xlsx) و CSV</h3></div>
+      <p class="section-subtitle" style="margin-top:0;">يعمل التصدير والاستيراد 100% دون إنترنت لتصدير كافة الصفات المفصولة والإنتاج للمحصول الحالي أو لجميع المحاصيل الـ 18.</p>
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <button class="btn btn-emerald" onclick="exportCurrentCropXlsx()">📊 تصدير المحصول الحالي (${cropDef.ar}) — Excel (.xlsx)</button>
+        <button class="btn btn-emerald" style="background:var(--emerald-700);" onclick="exportAllCropsXlsx()">📚 تصدير جميع المحاصيل الـ 18 — Excel (.xlsx)</button>
+        <button class="btn btn-outline" onclick="exportCurrentCropCsv()">📄 تصدير المحصول الحالي (CSV)</button>
+        <div class="actions-grid-2" style="margin:0;">
+          <button class="btn btn-gold" onclick="downloadImportTemplateXlsx()">📝 تحميل قالب استيراد (Excel)</button>
+          <button class="btn btn-outline" onclick="document.getElementById('excelImportInput').click()">📂 استيراد Excel / CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">🖨️ تقرير للطباعة / PDF</h3></div>
+      <p class="section-subtitle" style="margin-top:0;">طباعة أو حفظ التقرير الحالي كملف PDF مباشرة من المتصفح أو الهاتف.</p>
+      <button class="btn btn-gold" style="width:100%;" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">💾 النسخ الاحتياطي والاستعادة الكاملة (JSON)</h3></div>
+      <p class="section-subtitle" style="margin-top:0;">حفظ نسخة احتياطية كاملة لجميع المحاصيل والصور والتخطيط والملاحظات لنقلها بين الأجهزة.</p>
+      <div class="actions-grid-2" style="margin-bottom:0;">
+        <button class="btn btn-emerald" onclick="exportJsonBackup()">⬇️ حفظ نسخة احتياطية</button>
+        <button class="btn btn-outline" onclick="document.getElementById('jsonImportInput').click()">⬆️ استعادة نسخة JSON</button>
+      </div>
+    </div>
+  `;
+}
+
+// --- Pure JS CRC32 + Uncompressed ZIP (.xlsx) Writer (100% Offline, Zero CDN!) ---
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function buildZipStore(files) {
+  const enc = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  files.forEach(f => {
+    const nameBytes = enc.encode(f.name);
+    const dataBytes = typeof f.data === 'string' ? enc.encode(f.data) : f.data;
+    const crc = crc32(dataBytes);
+
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const lhv = new DataView(lh.buffer);
+    lhv.setUint32(0, 0x04034b50, true);
+    lhv.setUint16(4, 20, true);
+    lhv.setUint16(6, 0x0800, true); // UTF-8
+    lhv.setUint16(8, 0, true);      // STORE
+    lhv.setUint32(14, crc, true);
+    lhv.setUint32(18, dataBytes.length, true);
+    lhv.setUint32(22, dataBytes.length, true);
+    lhv.setUint16(26, nameBytes.length, true);
+    lh.set(nameBytes, 30);
+    localParts.push(lh, dataBytes);
+
+    const ch = new Uint8Array(46 + nameBytes.length);
+    const chv = new DataView(ch.buffer);
+    chv.setUint32(0, 0x02014b50, true);
+    chv.setUint16(4, 20, true);
+    chv.setUint16(6, 20, true);
+    chv.setUint16(8, 0x0800, true);
+    chv.setUint16(10, 0, true);
+    chv.setUint32(16, crc, true);
+    chv.setUint32(20, dataBytes.length, true);
+    chv.setUint32(24, dataBytes.length, true);
+    chv.setUint16(28, nameBytes.length, true);
+    chv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+    centralParts.push(ch);
+
+    offset += lh.length + dataBytes.length;
+  });
+
+  const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  });
+}
+
+function xmlEsc(v) {
+  return toEnDigits(v === null || v === undefined ? '' : String(v))
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function colLetter(idx) {
+  let s = '';
+  let n = idx + 1;
+  while (n > 0) {
+    const m = (n - 1) % 26;
+    s = String.fromCharCode(65 + m) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+
+function buildXlsxBlob(sheets) {
+  const sheetXmls = [];
+  const wbSheets = [];
+  const wbRels = [];
+  const ctOverrides = [];
+
+  sheets.forEach((sh, i) => {
+    const sid = i + 1;
+    const safeName = sh.name.replace(/[\\/*?:[\]]/g, '').slice(0, 30) || ('Sheet' + sid);
+    wbSheets.push(`<sheet name="${xmlEsc(safeName)}" sheetId="${sid}" r:id="rId${sid}"/>`);
+    wbRels.push(`<Relationship Id="rId${sid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${sid}.xml"/>`);
+    ctOverrides.push(`<Override PartName="/xl/worksheets/sheet${sid}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`);
+
+    const rowsXml = sh.rows.map((r, rIdx) => {
+      const cells = r.map((val, cIdx) => {
+        const ref = `${colLetter(cIdx)}${rIdx + 1}`;
+        if (typeof val === 'number' && !isNaN(val)) {
+          return `<c r="${ref}"><v>${val}</v></c>`;
+        }
+        return `<c r="${ref}" t="inlineStr"><is><t>${xmlEsc(val)}</t></is></c>`;
+      }).join('');
+      return `<row r="${rIdx + 1}">${cells}</row>`;
+    }).join('');
+
+    sheetXmls.push({
+      name: `xl/worksheets/sheet${sid}.xml`,
+      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews><sheetData>${rowsXml}</sheetData></worksheet>`
+    });
+  });
+
+  const files = [
+    {
+      name: '[Content_Types].xml',
+      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${ctOverrides.join('')}</Types>`
+    },
+    {
+      name: '_rels/.rels',
+      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`
+    },
+    {
+      name: 'xl/workbook.xml',
+      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${wbSheets.join('')}</sheets></workbook>`
+    },
+    {
+      name: 'xl/_rels/workbook.xml.rels',
+      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${wbRels.join('')}</Relationships>`
+    },
+    ...sheetXmls
+  ];
+
+  return buildZipStore(files);
+}
+
+function buildCropTableRows(cropId) {
+  const cropDef = getCropDef(cropId);
+  const cs = STATE.crops[cropId];
+  const allFields = [];
+  cropDef.sections.forEach(s => s.fields.forEach(f => allFields.push(f)));
+
+  const header = [
+    'اسم الصنف / الفاصل', 'الشركة المنتجة', 'الخط / القطاع', 'النوع', 'عدد النباتات', 'الميتة', 'الحية',
+    'الإنتاج الكلي (كجم)', 'التسويقي (كجم)', 'الفرز (كجم)', 'إنتاج النبات (كجم)', 'المتوسط العام (/5)', 'القرار',
+    ...allFields.map(f => f.label), 'الملاحظات'
+  ];
+
+  const rows = [header];
+  (cs.items || []).forEach(it => {
+    if (it.isDivider) {
+      rows.push([it.name, '', '', 'فاصل بيت', '', '', '', '', '', '', '', '', '', ...allFields.map(() => ''), it.houseNote || '']);
+      return;
+    }
+    const st = computeProductionStats(it);
+    const dec = getDecisionInfo(it);
+    rows.push([
+      it.name,
+      it.company || '',
+      it.plot || '',
+      it.isControl ? 'شاهد مقارنة' : 'تجربة',
+      st.initial,
+      st.dead,
+      st.live,
+      Number(st.totalKg.toFixed(2)),
+      Number(st.mktKg.toFixed(2)),
+      Number(st.cullKg.toFixed(2)),
+      Number(st.avgPerPlant.toFixed(2)),
+      Number(dec.score.toFixed(2)),
+      dec.ar,
+      ...allFields.map(f => f.type === 'rate' ? (Number(it.ratings[f.k]) || '') : (it.fields[f.k] || '')),
+      (it.notes || []).map(n => `[${n.category}] ${n.text}`).join(' | ')
+    ]);
+  });
+  return rows;
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+}
+
+function exportCurrentCropXlsx() {
+  const cropDef = getCropDef(STATE.activeCropId);
+  const blob = buildXlsxBlob([{ name: cropDef.ar, rows: buildCropTableRows(cropDef.id) }]);
+  triggerDownload(blob, `DrAsh_V10_${cropDef.id}_${todayISO()}.xlsx`);
+  showToast('تم تصدير ملف Excel بنجاح');
+}
+
+function exportAllCropsXlsx() {
+  const sheets = CROPS.map(c => ({ name: c.ar, rows: buildCropTableRows(c.id) }));
+  const blob = buildXlsxBlob(sheets);
+  triggerDownload(blob, `DrAsh_V10_All_18_Crops_${todayISO()}.xlsx`);
+  showToast('تم تصدير جميع المحاصيل الـ 18 في ملف Excel واحد');
+}
+
+function exportCurrentCropCsv() {
+  const cropDef = getCropDef(STATE.activeCropId);
+  const rows = buildCropTableRows(cropDef.id);
+  const csv = '\uFEFF' + rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  triggerDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `DrAsh_V10_${cropDef.id}_${todayISO()}.csv`);
+  showToast('تم تصدير ملف CSV بنجاح');
+}
+
+function downloadImportTemplateXlsx() {
+  const cropDef = getCropDef(STATE.activeCropId);
+  const rows = [
+    ['اسم الصنف', 'الشركة المنتجة', 'الخط / القطاع', 'عدد النباتات', 'شاهد مقارنة (نعم/لا)', 'المنطقة / البيت'],
+    ['HS-3001 F1', 'Harvest Seeds', 'R1 - P1', 25, 'لا', 'البيت الأول'],
+    ['HS-3002 F1', 'Harvest Seeds', 'R1 - P2', 25, 'لا', 'البيت الأول'],
+    ['Check F1', 'Standard Seeds', 'R1 - P3', 25, 'نعم', 'البيت الثاني']
+  ];
+  const blob = buildXlsxBlob([{ name: 'Template', rows }]);
+  triggerDownload(blob, `Template_${cropDef.id}.xlsx`);
+  showToast('تم تحميل قالب الاستيراد');
+}
+
+// --- Pure JS Offline Importer for .CSV and .XLSX ---
+async function handleSpreadsheetImport(e) {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    let rows = [];
+    if (file.name.toLowerCase().endsWith('.xlsx')) {
+      rows = await parseXlsxFile(file);
+    } else {
+      const txt = await file.text();
+      rows = parseCsvText(txt);
+    }
+    if (rows.length < 2) return showToast('الملف فارغ أو لا يحتوي على صفوف أصناف');
+
+    const header = rows[0].map(h => String(h || '').trim().toLowerCase());
+    const findCol = keys => header.findIndex(h => keys.some(k => h.includes(k)));
+    const idxName = Math.max(0, findCol(['اسم', 'صنف', 'name', 'variety', 'code', 'كود']));
+    const idxComp = findCol(['شرك', 'company', 'supplier', 'مورد']);
+    const idxPlot = findCol(['خط', 'قطاع', 'plot', 'row', 'موقع']);
+    const idxPlnt = findCol(['نبات', 'plants', 'عدد']);
+    const idxCtrl = findCol(['شاهد', 'control', 'check']);
+    const idxZone = findCol(['بيت', 'منطق', 'zone', 'house', 'نوع']);
+
+    const cs = getActiveCropState();
+    let added = 0;
+    let lastZone = '';
+
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i];
+      const name = toEnDigits((r[idxName] || '').trim());
+      if (!name) continue;
+
+      const zoneVal = idxZone >= 0 ? toEnDigits((r[idxZone] || '').trim()) : '';
+      if (zoneVal === 'فاصل بيت' || zoneVal.toLowerCase() === 'divider') {
+        cs.items.push(createDividerItem(name, ''));
+        added++;
+        continue;
+      }
+
+      if (zoneVal && zoneVal !== lastZone) {
+        if (lastZone !== '') cs.items.push(createDividerItem(zoneVal, 'تم إنشاؤه تلقائياً عند الاستيراد'));
+        lastZone = zoneVal;
+      }
+
+      const comp = idxComp >= 0 ? toEnDigits((r[idxComp] || '').trim()) : '';
+      const plot = idxPlot >= 0 ? toEnDigits((r[idxPlot] || '').trim()) : '';
+      const plants = idxPlnt >= 0 ? (parseInt(toEnDigits(r[idxPlnt]), 10) || 25) : 25;
+      const ctrlRaw = idxCtrl >= 0 ? String(r[idxCtrl] || '').toLowerCase() : '';
+      const isCtrl = ['نعم', 'yes', 'true', '1', 'شاهد', 'control'].some(k => ctrlRaw.includes(k));
+
+      cs.items.push(createEmptyVariety(name, comp, plot, plants, isCtrl));
+      added++;
+    }
+
+    if (added > 0) {
+      cs.selectedItemId = cs.items[cs.items.length - 1].id;
+      saveState();
+      renderApp();
+      showToast(`تم استيراد ${added} سجل بنجاح`);
+    } else {
+      showToast('لم يتم العثور على أصناف صالحة للاستيراد');
+    }
+  } catch (err) {
+    showToast('تعذر قراءة الملف — تأكد أنه بصيغة .xlsx أو .csv');
+  }
+}
+
+function parseCsvText(text) {
+  const clean = text.replace(/^\uFEFF/, '');
+  const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0);
+  const sep = (lines[0] && lines[0].includes(';') && !lines[0].includes(',')) ? ';' : ',';
+  return lines.map(line => {
+    const out = [];
+    let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+        else inQ = !inQ;
+      } else if (ch === sep && !inQ) {
+        out.push(cur); cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur);
+    return out;
+  });
+}
+
+async function parseXlsxFile(file) {
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const view = new DataView(buf.buffer);
+  const dec = new TextDecoder('utf-8');
+  const entries = {};
+
+  // Locate EOCD
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65558); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('Invalid zip');
+
+  const cdOffset = view.getUint32(eocd + 16, true);
+  const totalEntries = view.getUint16(eocd + 10, true);
+  let pos = cdOffset;
+
+  for (let i = 0; i < totalEntries; i++) {
+    if (view.getUint32(pos, true) !== 0x02014b50) break;
+    const compMethod = view.getUint16(pos + 10, true);
+    const compSize = view.getUint32(pos + 20, true);
+    const nameLen = view.getUint16(pos + 28, true);
+    const extraLen = view.getUint16(pos + 30, true);
+    const commentLen = view.getUint16(pos + 32, true);
+    const localOff = view.getUint32(pos + 42, true);
+    const fname = dec.decode(buf.subarray(pos + 46, pos + 46 + nameLen));
+    pos += 46 + nameLen + extraLen + commentLen;
+
+    if (fname === 'xl/sharedStrings.xml' || fname === 'xl/worksheets/sheet1.xml') {
+      const lNameLen = view.getUint16(localOff + 26, true);
+      const lExtraLen = view.getUint16(localOff + 28, true);
+      const dataStart = localOff + 30 + lNameLen + lExtraLen;
+      const rawData = buf.subarray(dataStart, dataStart + compSize);
+      if (compMethod === 0) {
+        entries[fname] = dec.decode(rawData);
+      } else if (compMethod === 8 && typeof DecompressionStream !== 'undefined') {
+        const ds = new DecompressionStream('deflate-raw');
+        const writer = ds.writable.getWriter();
+        writer.write(rawData);
+        writer.close();
+        const outBuf = await new Response(ds.readable).arrayBuffer();
+        entries[fname] = dec.decode(outBuf);
+      }
+    }
+  }
+
+  const parser = new DOMParser();
+  const shared = [];
+  if (entries['xl/sharedStrings.xml']) {
+    const sdoc = parser.parseFromString(entries['xl/sharedStrings.xml'], 'application/xml');
+    sdoc.querySelectorAll('si').forEach(si => {
+      shared.push(Array.from(si.querySelectorAll('t')).map(t => t.textContent).join(''));
+    });
+  }
+
+  if (!entries['xl/worksheets/sheet1.xml']) throw new Error('No sheet1');
+  const wdoc = parser.parseFromString(entries['xl/worksheets/sheet1.xml'], 'application/xml');
+  const rows = [];
+  wdoc.querySelectorAll('sheetData > row').forEach(rowEl => {
+    const rowArr = [];
+    rowEl.querySelectorAll('c').forEach(c => {
+      const ref = c.getAttribute('r') || '';
+      const colStr = ref.replace(/[0-9]/g, '');
+      let colIdx = 0;
+      for (let k = 0; k < colStr.length; k++) colIdx = colIdx * 26 + (colStr.charCodeAt(k) - 64);
+      colIdx = Math.max(0, colIdx - 1);
+      const t = c.getAttribute('t');
+      let val = '';
+      if (t === 's') {
+        const vEl = c.querySelector('v');
+        val = vEl ? (shared[parseInt(vEl.textContent, 10)] || '') : '';
+      } else if (t === 'inlineStr') {
+        val = Array.from(c.querySelectorAll('t')).map(x => x.textContent).join('');
+      } else {
+        const vEl = c.querySelector('v');
+        val = vEl ? vEl.textContent : '';
+      }
+      rowArr[colIdx] = val;
+    });
+    rows.push(rowArr);
+  });
+  return rows;
+}
+
+function exportJsonBackup() {
+  const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
+  triggerDownload(blob, `DrAsh_V10_Backup_${todayISO()}.json`);
+  showToast('تم تحميل النسخة الاحتياطية الكاملة');
+}
+
+function handleJsonImport(e) {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!data.crops) throw new Error('Invalid');
+      STATE = data;
+      saveState();
+      renderApp();
+      showToast('تمت استعادة النسخة الاحتياطية بنجاح');
+    } catch (_) {
+      showToast('ملف JSON غير صالح');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ============================================================
+// 13. TAB 6: TRIAL LAYOUT (MULTI-ZONE, BOTTOM-UP, RIGHT-TO-LEFT)
+// ============================================================
+function renderLayoutTab() {
+  const cropDef = getCropDef(STATE.activeCropId);
+  const cs = getActiveCropState();
+  if (!cs.zones || !cs.zones.length) {
+    cs.zones = [defaultZoneForCrop(cropDef, 1, getVarietiesOnly().map(v => v.id))];
+    cs.activeZoneId = cs.zones[0].id;
+  }
+  const activeZone = cs.zones.find(z => z.id === cs.activeZoneId) || cs.zones[0];
+  cs.activeZoneId = activeZone.id;
+  const vars = getVarietiesOnly();
+
+  // Enforce crop envType strictly
+  if (cropDef.envType === 'protected') activeZone.mode = 'greenhouse';
+  if (cropDef.envType === 'open') activeZone.mode = 'open';
+
+  const envLabel = activeZone.mode === 'greenhouse' ? '🏠 بيت بلاستيكي' : '🌾 حقل مكشوف';
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">🗺️ تخطيط التجربة والمناطق (${cropDef.ar})</h3>
+        <button class="btn btn-gold btn-sm no-print" onclick="addNewZone()">+ إضافة منطقة / بيت</button>
+      </div>
+
+      <div class="zone-pills no-print">
+        ${cs.zones.map(z => `
+          <button class="zone-pill ${z.id === activeZone.id ? 'active' : ''}" onclick="selectZone('${z.id}')">
+            ${z.mode === 'greenhouse' ? '🏠' : '🌾'} ${escHtml(z.name)}
+          </button>`).join('')}
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label">اسم المنطقة / البيت</label>
+          <input class="field-input" value="${escHtml(activeZone.name)}" onchange="updateActiveZone('name', this.value)" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">نوع الزراعة</label>
+          ${cropDef.envType === 'dual' ? `
+            <select class="field-select" onchange="updateActiveZone('mode', this.value)">
+              <option value="greenhouse" ${activeZone.mode==='greenhouse'?'selected':''}>🏠 بيت بلاستيكي</option>
+              <option value="open" ${activeZone.mode==='open'?'selected':''}>🌾 حقل مكشوف</option>
+            </select>` : `
+            <div class="field-input" style="background:var(--emerald-50);color:var(--emerald-900);">${envLabel}</div>`}
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label">عدد الخطوط الطولية</label>
+          <div style="display:flex;gap:6px;">
+            <input type="number" min="1" max="30" id="zoneRowCountInput" class="field-input" value="${activeZone.rows.length}" />
+            <button class="btn btn-emerald btn-sm" onclick="updateZoneRowCount()">تحديث</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">ملاحظة الموقع</label>
+          <input class="field-input" value="${escHtml(activeZone.note || '')}" placeholder="مثال: الباب الشرقي..." onchange="updateActiveZone('note', this.value)" />
+        </div>
+      </div>
+
+      ${cs.zones.length > 1 ? `<button class="btn btn-danger-outline btn-sm no-print" style="margin-top:6px;" onclick="deleteActiveZone()">🗑 حذف هذه المنطقة</button>` : ''}
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">🧭 الخريطة التفاعلية (الخطوط يمين ⬅ يسار | التصاعد أسفل ⬆ أعلى)</h3>
+      </div>
+      <div class="section-subtitle" style="margin-bottom:8px;">انقر على أي صنف في الخريطة للانتقال المباشر إلى نموذج تقييمه.</div>
+
+      <div class="layout-board">
+        <div class="layout-columns-rtl">
+          ${activeZone.rows.map((row, rIdx) => `
+            <div class="layout-col">
+              <div class="layout-col-header">الخط ${rIdx + 1}</div>
+              <div class="layout-slots-bottom-up">
+                ${row.slots.map((sl, sIdx) => {
+                  const v = vars.find(x => x.id === sl.varietyId);
+                  const sc = v ? computeVarietyScore(v) : 0;
+                  const cls = !v ? 'score-none' : sc >= 4.2 ? 'score-high' : sc >= 3.2 ? 'score-mid' : sc > 0 ? 'score-low' : 'score-none';
+                  return `
+                    <button class="plot-chip ${cls}" onclick="${v ? `jumpToVariety('${v.id}')` : `showToast('لم يتم ربط صنف بهذا الموقع بعد')`}">
+                      <div class="p-pos">موقع ${sIdx + 1} ${sIdx === 0 ? '⬆ البداية' : ''}</div>
+                      <div class="p-name">${v ? escHtml(v.name) : '— فارغ —'}</div>
+                      <div class="p-meta">${sl.plants} نبات${v && sc > 0 ? ' • ' + sc.toFixed(1) + '/5 ★' : ''}</div>
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>`).join('')}
+        </div>
+        <div class="entrance-banner">🚪 المدخل / نقطة البداية — ⬆ اتجاه الترقيم من الأسفل إلى الأعلى (الخط 1 أقصى اليمين)</div>
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <div class="card-header"><h3 class="card-title">✏️ تعديل توزيع الأصناف داخل الخطوط</h3></div>
+      ${activeZone.rows.map((row, rIdx) => `
+        <div style="border:1px solid #e1eae5;border-radius:13px;padding:11px;margin-bottom:10px;background:#fafcfb;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="color:var(--emerald-900);">الخط ${rIdx + 1} (${row.slots.length} مواقع من الأسفل للأعلى)</strong>
+            <button class="btn btn-emerald btn-sm" onclick="addPlotSlot(${rIdx})">+ موقع / صنف</button>
+          </div>
+          ${row.slots.map((sl, sIdx) => `
+            <div style="display:grid;grid-template-columns:56px 1fr 72px 32px;gap:6px;align-items:center;margin-bottom:6px;">
+              <span style="font-size:11.5px;font-weight:800;color:var(--text-muted);">موقع ${sIdx + 1}</span>
+              <select class="field-select" style="padding:7px;" onchange="updatePlotSlot(${rIdx}, ${sIdx}, 'varietyId', this.value)">
+                <option value="">-- اختر صنفاً --</option>
+                ${vars.map(v => `<option value="${v.id}" ${sl.varietyId === v.id ? 'selected' : ''}>${escHtml(v.name)}</option>`).join('')}
+              </select>
+              <input type="number" min="1" class="field-input" style="padding:7px;text-align:center;" value="${sl.plants}" onchange="updatePlotSlot(${rIdx}, ${sIdx}, 'plants', Number(toEnDigits(this.value))||1)" title="عدد النباتات" />
+              <button class="btn-x-red" onclick="deletePlotSlot(${rIdx}, ${sIdx})">×</button>
+            </div>`).join('')}
+        </div>`).join('')}
+    </div>
+  `;
+}
+
+function selectZone(id) {
+  getActiveCropState().activeZoneId = id;
+  saveState();
+  renderApp();
+}
+
+function addNewZone() {
+  const cropDef = getCropDef(STATE.activeCropId);
+  const cs = getActiveCropState();
+  const z = defaultZoneForCrop(cropDef, cs.zones.length + 1, []);
+  cs.zones.push(z);
+  cs.activeZoneId = z.id;
+  saveState();
+  renderApp();
+  showToast('تمت إضافة: ' + z.name);
+}
+
+function updateActiveZone(k, v) {
+  const cs = getActiveCropState();
+  const z = cs.zones.find(x => x.id === cs.activeZoneId);
+  if (!z) return;
+  z[k] = toEnDigits(v);
+  saveState();
+  renderApp();
+}
+
+function updateZoneRowCount() {
+  const cs = getActiveCropState();
+  const z = cs.zones.find(x => x.id === cs.activeZoneId);
+  const cnt = Math.max(1, Math.min(30, parseInt(toEnDigits(document.getElementById('zoneRowCountInput').value), 10) || 1));
+  while (z.rows.length < cnt) z.rows.push({ slots: [{ varietyId: '', plants: 25 }] });
+  while (z.rows.length > cnt) z.rows.pop();
+  saveState();
+  renderApp();
+}
+
+function deleteActiveZone() {
+  const cs = getActiveCropState();
+  if (cs.zones.length <= 1) return;
+  if (!confirm('هل تريد حذف هذه المنطقة من التخطيط؟')) return;
+  cs.zones = cs.zones.filter(z => z.id !== cs.activeZoneId);
+  cs.activeZoneId = cs.zones[0].id;
+  saveState();
+  renderApp();
+}
+
+function addPlotSlot(rIdx) {
+  const cs = getActiveCropState();
+  const z = cs.zones.find(x => x.id === cs.activeZoneId);
+  z.rows[rIdx].slots.push({ varietyId: '', plants: 25 });
+  saveState();
+  renderApp();
+}
+
+function updatePlotSlot(rIdx, sIdx, k, v) {
+  const cs = getActiveCropState();
+  const z = cs.zones.find(x => x.id === cs.activeZoneId);
+  z.rows[rIdx].slots[sIdx][k] = v;
+  saveState();
+  renderApp();
+}
+
+function deletePlotSlot(rIdx, sIdx) {
+  const cs = getActiveCropState();
+  const z = cs.zones.find(x => x.id === cs.activeZoneId);
+  if (z.rows[rIdx].slots.length <= 1) return showToast('يجب بقاء موقع واحد على الأقل في الخط');
+  z.rows[rIdx].slots.splice(sIdx, 1);
+  saveState();
+  renderApp();
+}
+
+// ============================================================
+// 14. TAB 7: FIELD DAY REVERSE SCHEDULER + PREP NOTES + PRINT
+// ============================================================
+function renderFieldDayTab() {
+  const target = STATE.fieldDayTarget || '2027-04-01';
+
+  // Collect ready/recommended varieties across all 18 crops (excluding dividers!)
+  const readyVars = [];
+  CROPS.forEach(c => {
+    getVarietiesOnly(c.id).forEach(v => {
+      const dec = getDecisionInfo(v);
+      if (dec.key === 'recommended' || dec.score >= 4.0) {
+        readyVars.push({ crop: c, v, dec, prod: computeProductionStats(v) });
+      }
+    });
+  });
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">📅 جدولة يوم الحقل العكسية (جميع المحاصيل الـ 18)</h3>
+        <button class="btn btn-gold btn-sm no-print" onclick="printFieldDayPlan()">🖨️ طباعة خطة يوم الحقل</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">تاريخ يوم الحقل المستهدف (Target Field Day Date)</label>
+        <input type="date" class="field-input" value="${escHtml(target)}" onchange="updateFieldDayTarget(this.value)" />
+      </div>
+
+      <div class="table-wrap" style="margin-top:10px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>المحصول</th>
+              <th>أيام المشتل</th>
+              <th>أيام الحقل للقطف</th>
+              <th>تاريخ التشتيل (Sowing)</th>
+              <th>تاريخ الشتل (Transplanting)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${CROPS.map(c => {
+              const cfg = STATE.fieldDaySchedule[c.id] || { nurseryDays: c.nurseryDays, fieldDays: c.fieldDays };
+              const transDate = addDaysISO(target, -cfg.fieldDays);
+              const sowDate = cfg.nurseryDays > 0 ? addDaysISO(transDate, -cfg.nurseryDays) : 'بذرة مباشرة';
+              return `
+                <tr>
+                  <td style="text-align:right;white-space:nowrap;">
+                    <div style="display:inline-flex;align-items:center;gap:6px;">
+                      <span style="width:22px;height:22px;display:inline-flex;">${CROP_SVGS[c.id]}</span>
+                      <div>
+                        <div style="font-weight:800;color:var(--emerald-900);">${c.ar}</div>
+                        <div style="font-size:10px;color:var(--text-muted);">${c.en}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="number" min="0" max="120" class="field-input" style="width:62px;padding:5px;text-align:center;" value="${cfg.nurseryDays}" onchange="updateCropSchedule('${c.id}', 'nurseryDays', this.value)" />
+                  </td>
+                  <td>
+                    <input type="number" min="15" max="200" class="field-input" style="width:62px;padding:5px;text-align:center;" value="${cfg.fieldDays}" onchange="updateCropSchedule('${c.id}', 'fieldDays', this.value)" />
+                  </td>
+                  <td style="font-weight:800;color:#0f5132;direction:ltr;">${sowDate}</td>
+                  <td style="font-weight:800;color:#92400e;direction:ltr;">${transDate}</td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- V10: FIELD DAY PREPARATION NOTES DIRECTLY BELOW THE 18 CROPS -->
+      <div class="field-group" style="margin-top:16px;padding-top:12px;border-top:1.5px dashed #cde0d7;">
+        <label class="field-label" style="font-size:14px;color:var(--emerald-900);">📝 ملاحظات تجهيز يوم الحقل (لافتات، ضيافة، دعوات، تجهيز الممرات والعينات...)</label>
+        <textarea class="field-textarea" rows="4" placeholder="اكتب هنا جميع ملاحظات وتجهيزات يوم الحقل (تُحفظ تلقائياً وتظهر في الطباعة)..." oninput="updateFieldDayNotes(this.value)">${escHtml(STATE.fieldDayNotes || '')}</textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">🏆 قائمة الأصناف الجاهزة والمعتمدة للعرض (${readyVars.length})</h3>
+      </div>
+      ${readyVars.length === 0 ? `<div class="section-subtitle">لا توجد أصناف حاصلة على تقييم 4.0 فأعلى بعد.</div>` : `
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>المحصول</th><th>الصنف</th><th>الشركة</th><th>الدرجة / 5</th><th>إنتاج النبات</th><th>القرار</th></tr>
+            </thead>
+            <tbody>
+              ${readyVars.map(r => `
+                <tr>
+                  <td style="font-weight:800;">${r.crop.ar}</td>
+                  <td style="font-weight:800;color:var(--emerald-900);">${escHtml(r.v.name)}</td>
+                  <td>${escHtml(r.v.company || '-')}</td>
+                  <td style="font-weight:900;color:var(--gold-600);">${r.dec.score.toFixed(2)}</td>
+                  <td>${r.prod.avgPerPlant.toFixed(2)} كجم</td>
+                  <td><span class="badge-status ${r.dec.cls}">${r.dec.en}</span></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`}
+    </div>
+  `;
+}
+
+function updateFieldDayTarget(val) {
+  STATE.fieldDayTarget = toEnDigits(val);
+  saveState();
+  renderApp();
+}
+
+function updateCropSchedule(cropId, key, val) {
+  STATE.fieldDaySchedule[cropId] = STATE.fieldDaySchedule[cropId] || {};
+  STATE.fieldDaySchedule[cropId][key] = Math.max(0, parseInt(toEnDigits(val), 10) || 0);
+  saveState();
+  renderApp();
+}
+
+function updateFieldDayNotes(val) {
+  STATE.fieldDayNotes = toEnDigits(val);
+  saveState();
+}
+
+function printFieldDayPlan() {
+  const pm = document.getElementById('printMetaLine');
+  if (pm) pm.textContent = `خطة يوم الحقل المستهدف: ${STATE.fieldDayTarget} | تاريخ الطباعة: ${todayISO()}`;
+  window.print();
+}
+
+// ============================================================
+// 15. MAIN RENDER & PWA SERVICE WORKER REGISTRATION
+// ============================================================
+function renderApp() {
+  const cropDef = getCropDef(STATE.activeCropId);
+  document.getElementById('headerCropSvg').innerHTML = CROP_SVGS[cropDef.id];
+  const pm = document.getElementById('printMetaLine');
+  if (pm) pm.textContent = `${cropDef.ar} (${cropDef.en}) — ${getActiveCropState().meta.location || ''} — ${todayISO()}`;
+
+  const container = document.getElementById('mainContainer');
+  switch (STATE.activeTab) {
+    case 'eval': container.innerHTML = renderEvalTab(); break;
+    case 'compare':
+      container.innerHTML = renderCompareTab();
+      setTimeout(drawCompareChart, 20);
+      break;
+    case 'production': container.innerHTML = renderProductionTab(); break;
+    case 'desc': container.innerHTML = renderDescTab(); break;
+    case 'export': container.innerHTML = renderExportTab(); break;
+    case 'layout': container.innerHTML = renderLayoutTab(); break;
+    case 'fieldday': container.innerHTML = renderFieldDayTab(); break;
+    default: container.innerHTML = renderEvalTab();
+  }
+}
+
+// Register Offline Service Worker (for Android PWA / TWA / Capacitor)
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// Initial Render
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === STATE.activeTab));
+renderApp();
+</script>
+</body>
+</html>
